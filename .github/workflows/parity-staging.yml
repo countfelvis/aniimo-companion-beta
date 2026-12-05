@@ -1,0 +1,35 @@
+name: Prepare beta parity candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [beta-parity-124]
+    paths: ['scripts/prepare-parity.py','scripts/test-parity.py','.github/workflows/parity-staging.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone --depth 1 --branch dev-codex-124 https://github.com/countfelvis/aniimo-companion.git "$RUNNER_TEMP/dev"
+          for attempt in $(seq 1 30); do
+            if git -C "$RUNNER_TEMP/dev" log -1 --format=%s | grep -q '^RC54.124 Bloom discovery'; then break; fi
+            sleep 10
+            git -C "$RUNNER_TEMP/dev" pull --ff-only
+          done
+          git -C "$RUNNER_TEMP/dev" log -1 --format=%s | grep -q '^RC54.124 Bloom discovery' 
+          python scripts/prepare-parity.py "$RUNNER_TEMP/dev"
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test-parity.py
+      - run: python -c "from pathlib import Path; files=[Path('index.html'),Path('sw.js')]+[p for d in ('assets','data','styles','scripts') for p in Path(d).rglob('*') if p.is_file()]; n=sum(p.stat().st_size for p in files); print(n); assert n<25000000"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js assets data styles scripts
+          git commit -m "Prepare tested beta parity candidate; preserve local data and account adapter"
+          git push origin HEAD:beta-parity-124
