@@ -1,0 +1,16 @@
+:root{--codex-ink:#101923;--codex-card:#192633;--codex-raised:#263747;--codex-gold:#e9cda0;--codex-mint:#8ed1bd;--codex-violet:#c89ae5;--codex-amber:#dda66f;--codex-red:#df7979}
+#dialog:has([data-quick-start="1"]) .codex-scan{width:100%;margin:0 0 10px;color:var(--codex-mint);border-color:var(--codex-mint);min-height:44px}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice{display:flex!important;position:relative;flex-direction:column;justify-content:center;align-items:center;min-width:0;gap:4px;padding:8px 4px!important;min-height:116px;text-align:center;margin:0!important}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice[hidden]{display:none!important}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice input{position:absolute!important;top:5px;right:5px;z-index:1;width:20px;height:20px;margin:0}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice-portrait{width:64px!important;height:64px!important;max-width:100%}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice-name{font-size:12px!important;display:flex;flex-direction:column;align-items:center;white-space:normal;overflow-wrap:anywhere}
+#dialog:has([data-quick-start="1"]) .bulk-choice-number{font-size:10px!important}
+#dialog:has([data-quick-start="1"]) .codex-select-actions{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+#dialog:has([data-quick-start="1"]) .codex-select-actions .btn{flex:1;font-size:12px;min-height:44px}
+#intakeOther summary{cursor:pointer;padding:13px 0;color:var(--codex-violet)}
+#quickEquipmentSearch{width:100%;margin-bottom:10px}
+.codex-wild{border:1px solid var(--codex-mint);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:10px}
+.codex-wild-heading{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--codex-mint)}
+.codex-wild p{margin:0}.codex-condition{font-weight:600}.codex-coordinates{display:grid;gap:4px;font-variant-numeric:tabular-nums}.codex-map-link{display:block;text-align:center;white-space:normal;min-height:44px}

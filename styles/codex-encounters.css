@@ -1,0 +1,11 @@
+/* Match separation lighting to the existing transparent artwork. No filter changes outside Focused scenery. */
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] :is(#collection,.collection-preview-scope) .creature :is(.premium-art,.portrait):has(.art-window[data-portrait-tone="dark"]){--portrait-subject-filter:brightness(1.10) contrast(1.04) saturate(1.025) drop-shadow(0 3px 4px #03090f9c) drop-shadow(0 0 1.6px #f0e8dd8c)}
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] :is(#collection,.collection-preview-scope) .creature :is(.premium-art,.portrait):has(.art-window[data-portrait-tone="light"]){--portrait-subject-filter:brightness(.99) contrast(1.035) drop-shadow(0 3px 4px #03090fb0) drop-shadow(0 0 1.2px #0b142380)}
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] :is(#collection,.collection-preview-scope) .art-window[data-portrait-tone="dark"] .portrait-focus{background:linear-gradient(180deg,#0c172b13,#09101c38),radial-gradient(ellipse at 50% 44%,#e9e3d644,transparent 68%)}
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] :is(#collection,.collection-preview-scope) .art-window[data-portrait-tone="light"] .portrait-focus{background:linear-gradient(180deg,#0a142b40,#09101c50),radial-gradient(ellipse at 50% 44%,#111b2c36,transparent 70%)}
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] #dialog :is(.appearance-select-photo,.studio-hero-rc2)[data-portrait-tone="dark"]>img{filter:brightness(1.08) drop-shadow(0 2px 3px #06101f95) drop-shadow(0 0 1.5px #e9e3d688)}
+html[data-portrait-backgrounds="on"][data-portrait-focus="on"] #dialog :is(.appearance-select-photo,.studio-hero-rc2)[data-portrait-tone="light"]>img{filter:brightness(.99) drop-shadow(0 2px 3px #06101fb0)}
+#dialog .codex-encounter-chips{display:flex;flex-wrap:wrap;gap:5px}
+#dialog .codex-encounter-chips span{border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:5px 8px;font-size:12px;color:var(--text)}
+#dialog .codex-coordinates .btn{min-height:42px}
+#dialog .codex-coordinates small{line-height:1.4}

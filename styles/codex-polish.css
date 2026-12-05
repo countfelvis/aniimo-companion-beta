@@ -1,0 +1,33 @@
+/* Unified Codex surfaces. Element and acquisition accents remain independent. */
+html[data-aniimo-theme="dark"],html[data-aniimo-theme="system"]:not([data-aniimo-theme="light"]){--codex-surface:#192633;--codex-raised:#263747}
+html[data-aniimo-theme="dark"] body{--bg:#101923;--panel:#192633;--panel2:#263747;--line:#405367;--text:#edf1f5;--muted:#b5c2cf;--green:#8ed1bd;--yellow:#e9cda0;--amber:#dda66f;--red:#df7979;background:var(--bg)!important}
+html[data-aniimo-theme="light"] body{--codex-mint:#276b60;--codex-gold:#735329;--codex-violet:#785097;--codex-amber:#8b552a;--codex-red:#a1333c}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog{background:#192633!important;color:#edf1f5!important;border-color:#435366!important}
+html[data-aniimo-theme="dark"] :is(#settings .settings-card,#upgrades .panel,#battle .bh-body,.equipment-tile){background-color:#192633}
+html[data-aniimo-theme="dark"] #collection .premium-card{background-color:#192633!important}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog :is(.rc52-loadout,.sg-skill,.multi-bind-list,.binding619,.appearance-gallery-card,.profile-summary){background:#222f3d!important}
+html[data-aniimo-theme="dark"] :is(.btn.primary,.rc13-complete .btn.primary){color:#e9cda0}
+html[data-aniimo-theme="light"] #dialog .codex-recommended{color:#276b60}
+html body :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--green)!important;outline-offset:2px}
+#dialog .codex-recommended{color:var(--green);font-size:10px;line-height:1.4}
+#dialog .codex-confirm-recommendation{grid-column:1/-1;width:100%;min-height:44px;color:var(--green);text-align:center;font-size:12px}
+#dialog .codex-confirm-recommendation:disabled{opacity:.7}
+#dialog .rc484-row select{min-height:44px}
+#dialog .inventory-rc2-row{padding:8px!important;gap:8px!important}
+#dialog .inventory-rc2-row label{min-width:0;overflow-wrap:anywhere}
+#dialog .studio-hero-rc2{isolation:isolate}
+#dialog .studio-edit-list button{min-height:48px}
+#dialog .guide611-identity{min-width:0;overflow-wrap:anywhere}
+#dialog .acquisition-list{gap:8px}
+#dialog .codex-coordinate-map{width:100%;display:block;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}
+#dialog .codex-coordinate-map text{fill:var(--text);font-size:10px}
+#dialog .codex-coordinate-controls{display:flex;gap:6px;flex-wrap:wrap}
+#dialog .codex-coordinate-controls button{flex:1;min-height:44px}
+#dialog .codex-coordinate-caption{font-size:11px;color:var(--muted)}
+#codex-offline-status{margin:8px 0;color:var(--muted);font-size:12px}
+#codex-offline-status strong{color:var(--green)}
+#dialog .codex-scroll-footer{position:sticky;bottom:0;background:var(--panel);padding-top:8px;z-index:2}
+#battle .bh-body :is(.bh-check,select,input){scroll-margin-bottom:110px}
+#universalSearch30 .us30-result:hover{border-color:var(--green)}
+@media(max-width:520px){#dialog .inventory-rc2-row .intake-stepper{min-width:102px}#dialog .inventory-rc2-row .intake-stepper button{min-width:32px;padding:6px!important}#dialog .inventory-rc2-row .intake-stepper input{min-width:38px;width:42px!important}#dialog .pc-compare-table :is(td,th){padding:7px 5px!important;font-size:11px}#dialog .pc-compare-table select{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

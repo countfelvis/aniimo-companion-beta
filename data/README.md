@@ -1,0 +1,3 @@
+# Catalog data
+
+These synchronous JavaScript data files load before application code. Their IDs and existing storage keys are stable. Never use an announced Season 2 entry as catchable data until its form, typing, source and other required fields have been verified. `seasons.js` contains preview-only records. To activate a verified form, add its catalog, form, skills, acquisition and artwork records using the same stable identifier. `portrait-quality.js` maps original assets to budgeted display derivatives; original images remain available for fallback. Derivatives are interpolated and lightly sharpened, not new high-resolution source art.
