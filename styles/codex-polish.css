@@ -1,0 +1,307 @@
+/* Unified Codex surfaces. Element and acquisition accents remain independent. */
+html[data-aniimo-theme="dark"],html[data-aniimo-theme="system"]:not([data-aniimo-theme="light"]){--codex-surface:#192633;--codex-raised:#263747}
+html[data-aniimo-theme="dark"] body{--bg:#101923;--panel:#192633;--panel2:#263747;--line:#405367;--text:#edf1f5;--muted:#b5c2cf;--green:#8ed1bd;--yellow:#e9cda0;--amber:#dda66f;--red:#df7979;background:var(--bg)!important}
+html[data-aniimo-theme="light"] body{--codex-mint:#276b60;--codex-gold:#735329;--codex-violet:#785097;--codex-amber:#8b552a;--codex-red:#a1333c}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog{background:#192633!important;color:#edf1f5!important;border-color:#435366!important}
+html[data-aniimo-theme="dark"] :is(#settings .settings-card,#upgrades .panel,#battle .bh-body,.equipment-tile){background-color:#192633}
+html[data-aniimo-theme="dark"] #collection .premium-card{background-color:#192633!important}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog :is(.rc52-loadout,.sg-skill,.multi-bind-list,.binding619,.appearance-gallery-card,.profile-summary){background:#222f3d!important}
+html[data-aniimo-theme="dark"] :is(.btn.primary,.rc13-complete .btn.primary){color:#e9cda0}
+html[data-aniimo-theme="light"] #dialog .codex-recommended{color:#276b60}
+html body :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--green)!important;outline-offset:2px}
+#dialog .codex-recommended{color:var(--green);font-size:10px;line-height:1.4}
+#dialog .codex-confirm-recommendation{grid-column:1/-1;width:100%;min-height:44px;color:var(--green);text-align:center;font-size:12px}
+#dialog .codex-confirm-recommendation:disabled{opacity:.7}
+#dialog .rc484-row select{min-height:44px}
+#dialog .inventory-rc2-row{padding:8px!important;gap:8px!important}
+#dialog .inventory-rc2-row label{min-width:0;overflow-wrap:anywhere}
+#dialog .studio-hero-rc2{isolation:isolate}
+#dialog .studio-edit-list button{min-height:48px}
+#dialog .guide611-identity{min-width:0;overflow-wrap:anywhere}
+#dialog .acquisition-list{gap:8px}
+#dialog .codex-coordinate-map{width:100%;display:block;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}
+#dialog .codex-coordinate-map text{fill:var(--text);font-size:10px}
+#dialog .codex-coordinate-controls{display:flex;gap:6px;flex-wrap:wrap}
+#dialog .codex-coordinate-controls button{flex:1;min-height:44px}
+#dialog .codex-coordinate-caption{font-size:11px;color:var(--muted)}
+#codex-offline-status{margin:8px 0;color:var(--muted);font-size:12px}
+#codex-offline-status strong{color:var(--green)}
+#dialog .codex-scroll-footer{position:sticky;bottom:0;background:var(--panel);padding-top:8px;z-index:2}
+#battle .bh-body :is(.bh-check,select,input){scroll-margin-bottom:110px}
+#universalSearch30 .us30-result:hover{border-color:var(--green)}
+@media(max-width:520px){#dialog .inventory-rc2-row .intake-stepper{min-width:102px}#dialog .inventory-rc2-row .intake-stepper button{min-width:32px;padding:6px!important}#dialog .inventory-rc2-row .intake-stepper input{min-width:38px;width:42px!important}#dialog .pc-compare-table :is(td,th){padding:7px 5px!important;font-size:11px}#dialog .pc-compare-table select{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Collectible finish: shared card framing and neutral workbench surfaces.
+   Keep portrait preference, type colours, acquisition badges and geometry intact. */
+@layer collection-card-art {
+ #collection article.creature.premium-card:is(.premium-large,.premium-cards,.premium-desktop,.premium-compact){
+  --card-rim-primary:var(--showcase-foil-primary,var(--secondary-rule,var(--line)));
+  --card-rim-secondary:var(--showcase-foil-secondary,var(--card-rim-primary));
+  --card-rim-face:var(--collection-card-face,var(--secondary-surface,var(--panel)));
+  --card-rim-start:color-mix(in srgb,var(--card-rim-primary) 72%,var(--line));
+  --card-rim-end:color-mix(in srgb,var(--card-rim-secondary) 72%,var(--line));
+  border:4px solid transparent!important;
+  border-radius:16px!important;
+  background:linear-gradient(var(--card-rim-face),var(--card-rim-face)) padding-box,
+   linear-gradient(145deg,var(--card-rim-start) 0 42%,var(--card-rim-end) 88%) border-box!important;
+  box-shadow:0 4px 14px #0002!important;
+ }
+ #collection article.creature.premium-card.premium-compact{
+  border-width:2px!important;border-radius:10px!important;
+ }
+ #collection article.creature.premium-card:is(.premium-large,.premium-cards,.premium-desktop)>.premium-art{
+  border-radius:9px!important;
+  border:1px solid color-mix(in srgb,var(--card-rim-start) 72%,var(--line))!important;
+ }
+ #collection article.creature.premium-card:is(.premium-large,.premium-cards,.premium-desktop) .rc5420-name h3{
+  font-weight:750!important;letter-spacing:-.022em!important;
+ }
+ #collection article.creature.premium-card .rc5420-divider{
+  background:color-mix(in srgb,var(--card-rim-start) 55%,transparent)!important;
+ }
+ #collection article.creature.premium-card :is(.premium-cp,.premium-item-copy strong,.comparison-stat strong){
+  font-variant-numeric:tabular-nums;
+ }
+ #collection article.creature.premium-card .premium-info{
+  min-width:0;
+ }
+ @media(max-width:370px){
+  #collection article.creature.premium-card.premium-cards{border-width:3px!important;}
+ }
+}
+/* A neutral graphite base, keeping gold/jade accents and the Prismana backdrop. */
+html[data-aniimo-theme="dark"] body{
+ --bg:#17181b;--panel:#222428;--panel2:#2c2f34;--line:#484b52;
+ --text:#f1f2f4;--muted:#b9bdc5;
+ background-color:var(--bg)!important;
+}
+html[data-aniimo-theme="dark"] body :is(#battle,#items,#upgrades,#settings){
+ --ink-panel:#222428;--ink-control:#2c2f34;--ink-line:#484b52;
+ --panel:#222428;--panel2:#2c2f34;--line:#484b52;--text:#f1f2f4;--muted:#b9bdc5;
+}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog{
+ --panel:#222428;--panel2:#2c2f34;--line:#484b52;
+ background:#222428!important;border-color:#484b52!important;color:#f1f2f4!important;
+}
+html[data-aniimo-theme="dark"] #modal #dialog.dialog :is(.rc52-loadout,.sg-skill,.multi-bind-list,.binding619,.appearance-gallery-card,.profile-summary){
+ background:#2c2f34!important;border-color:#484b52!important;
+}
+html[data-aniimo-theme="dark"] :is(#settings .settings-card,#upgrades .panel,#battle .bh-body,#items .equipment-tile){
+ background-color:var(--panel);
+}
+/* Atlas: keep original terrain pixels and coordinate transforms untouched. */
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world{
+ gap:6px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world .btn{
+ min-height:44px;border-radius:8px;font-weight:650;white-space:normal;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world .btn[aria-pressed=true]{
+ background:color-mix(in srgb,var(--green) 12%,var(--panel));border-color:var(--green)!important;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-plot{
+ border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));border-radius:13px;
+ box-shadow:0 3px 12px #0002;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin{
+ box-shadow:0 1px 3px #000a,0 0 0 1px #142a36;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin[aria-pressed=true]{
+ box-shadow:0 0 0 3px #142a36,0 3px 8px #0009;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin:focus-visible{
+ z-index:4;outline-offset:3px!important;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-detail{
+ gap:8px;border-radius:12px;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-row{
+ padding:9px 10px;line-height:1.35;border-radius:8px;min-height:44px;
+}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-caption{
+ line-height:1.5;overflow-wrap:anywhere;
+}
+#pathfinderDialog#pathfinderDialog .pf-season-hero h3{line-height:1.15;}
+#pathfinderDialog#pathfinderDialog .pf-season-entry{line-height:1.35;}
+
+/* Uncaught showcase cards: use a compact catalogue layout, not an empty build dossier. */
+#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete>.rc5431-portrait{
+ aspect-ratio:3/4!important;
+}
+#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete>.premium-info{
+ align-self:start!important;justify-content:flex-start!important;min-height:0!important;gap:10px!important;
+}
+#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete .rc5432-side-equipment{
+ margin-top:0!important;
+}
+
+/* Collectible edition — matte elemental frames, readable information and shared UI surfaces. */
+@layer collection-card-art {
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card{
+  --edition-primary:var(--showcase-foil-primary,var(--showcase-edge,var(--line)));
+  --edition-secondary:var(--showcase-foil-secondary,var(--edition-primary));
+  --edition-face:#23262c;
+  --edition-rim-a:color-mix(in srgb,var(--edition-primary) 82%,#6c6873);
+  --edition-rim-b:color-mix(in srgb,var(--edition-secondary) 82%,#6c6873);
+  --card-rim-start:var(--edition-rim-a);--card-rim-end:var(--edition-rim-b);
+  border:5px solid transparent!important;
+  border-radius:15px!important;
+  background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--edition-primary) 13%,var(--edition-face)),transparent 58%) padding-box,
+   linear-gradient(155deg,var(--edition-face),color-mix(in srgb,var(--edition-secondary) 7%,var(--edition-face))) padding-box,
+   linear-gradient(145deg,var(--edition-rim-a) 0 42%,var(--edition-rim-b) 58% 100%) border-box!important;
+  box-shadow:inset 0 0 0 1px #ffffff24,inset 0 0 0 3px #0002,0 4px 12px #0004!important;
+ }
+ html[data-aniimo-theme="light"] body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card{
+  --edition-face:#f8f6f0;
+  --edition-rim-a:color-mix(in srgb,var(--edition-primary) 85%,#625c60);
+  --edition-rim-b:color-mix(in srgb,var(--edition-secondary) 85%,#625c60);
+  box-shadow:0 3px 9px #352d2520!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card.premium-compact{
+  border-width:3px!important;border-radius:10px!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card :is(.rc5420-header,.density-mini-body){
+  min-width:0;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .rc5420-name h3{
+  font-family:Georgia,serif!important;font-weight:750!important;letter-spacing:-.035em!important;
+  line-height:1.12!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .rc5420-divider{
+  height:1px!important;min-height:1px!important;background:color-mix(in srgb,var(--edition-rim-a) 50%,transparent)!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .premium-art{
+  border-radius:8px!important;
+  border:1px solid color-mix(in srgb,var(--edition-rim-a) 65%,var(--line))!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .premium-status{
+  border:1px solid #ffffff38!important;border-radius:5px!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .showcase-source-badge[data-acq-kind]{
+  border-radius:5px!important;border-color:color-mix(in srgb,var(--acq-tone) 55%,var(--line))!important;
+ }
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .premium-item-copy strong{
+  font-weight:700!important;line-height:1.2!important;
+ }
+ @media(max-width:749px){
+  html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card.premium-large{border-width:5px!important}
+  html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card.premium-cards{border-width:4px!important;border-radius:11px!important}
+ }
+}
+@layer showcase-state-layout {
+ #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete>.rc5431-portrait{
+  aspect-ratio:1/1!important;
+ }
+ #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete>.premium-info{
+  align-self:start!important;justify-content:flex-start!important;min-height:0!important;gap:9px!important;
+ }
+ #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete .rc5432-side-equipment{
+  margin-top:0!important;
+ }
+}
+/* One neutral, warm graphite shell. Elemental artwork remains the focus. */
+html:not([data-aniimo-theme="light"]):not([data-aniimo-theme="rainbow"]) body{
+ --bg:#151619;--panel:#23262b;--panel2:#2b2e34;--line:#43464d;
+ --ink-panel:#23262b;--ink-control:#2b2e34;--ink-line:#43464d;
+ --secondary-surface:#23262b;--secondary-inset:#2b2e34;--secondary-rule:#43464d;
+ --text:#f4f2ef;--muted:#b9bbc2;
+ background-color:var(--bg)!important;
+}
+html:not([data-aniimo-theme="light"]):not([data-aniimo-theme="rainbow"]) body nav#tabs.tabs#tabs{
+ background:#202228f5!important;border-color:#45464b!important;
+}
+html:not([data-aniimo-theme="light"]):not([data-aniimo-theme="rainbow"]) body nav#tabs.tabs#tabs>button:is([data-tab],.workshop-nav,.battle-nav).active{
+ color:#f3d79c!important;background:#353239!important;
+}
+/* Acquisition guide — concise dossier, one hierarchy, no nested card pile. */
+#modal #dialog#dialog:has(.guide611){
+ width:min(560px,calc(100vw - 24px))!important;
+ max-height:calc(100dvh - 38px)!important;
+ border-radius:15px!important;padding:14px!important;
+}
+#modal #dialog#dialog .guide611{display:grid!important;gap:12px!important;min-width:0}
+#modal #dialog#dialog .guide611-header{
+ display:grid!important;grid-template-columns:64px minmax(0,1fr) 44px!important;align-items:center!important;
+ gap:10px!important;padding:0 0 12px!important;
+}
+#modal #dialog#dialog .guide611-portrait{width:64px!important;height:76px!important;border-radius:8px!important}
+#modal #dialog#dialog .guide611-identity h2{font-size:clamp(23px,5.8vw,30px)!important;margin:2px 0 5px!important}
+#modal #dialog#dialog .acq-modal-eyebrow{font-size:10px!important;letter-spacing:.11em!important}
+#modal #dialog#dialog .acq-modal-close{min-height:44px!important;min-width:44px!important;width:44px!important;padding:0!important;border-radius:9px!important}
+#modal #dialog#dialog .acquisition-list{display:grid!important;gap:10px!important}
+#modal #dialog#dialog .guide611-entry{
+ padding:12px!important;gap:9px!important;border-radius:10px!important;
+ background:var(--panel)!important;border:1px solid var(--line)!important;
+ border-inline-start:3px solid var(--guide-tone,var(--green))!important;
+}
+#modal #dialog#dialog .guide611-method{
+ padding:0 0 8px!important;gap:7px!important;border-bottom:1px solid var(--line)!important;
+}
+#modal #dialog#dialog .guide611-method strong{font-size:15px!important}
+#modal #dialog#dialog .guide611-entry :is(.guide611-location,.guide611-instructions){
+ padding:0!important;border:0!important;gap:4px!important;
+}
+#modal #dialog#dialog .guide611-location strong{font-size:17px!important}
+#modal #dialog#dialog .guide611-entry .guide611-instructions p{
+ color:var(--text)!important;font-weight:450!important;font-size:13px!important;line-height:1.55!important;
+}
+#modal #dialog#dialog .guide611-entry :is(.guide611-location,.guide611-instructions)>small{
+ text-transform:uppercase;font-size:10px!important;letter-spacing:.09em!important;
+}
+#modal #dialog#dialog .acq-window-list{
+ margin:2px 0!important;padding:8px 0!important;gap:5px!important;
+ border:0!important;border-block:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;
+}
+#modal #dialog#dialog .acq-window-list>strong{font-size:12px!important}
+#modal #dialog#dialog .acq-window{font-size:12px!important;gap:6px!important;line-height:1.4!important}
+#modal #dialog#dialog .acq-window>span:last-child{text-align:right}
+#modal #dialog#dialog .acq-window-list>small{font-size:10px!important}
+#modal #dialog#dialog .acq-provenance{font-size:11px!important;padding:4px 0 0!important;border:0!important}
+#modal #dialog#dialog .codex-bloom-links{padding:0!important;border:0!important;background:transparent!important;gap:5px!important}
+#modal #dialog#dialog .codex-bloom-links>strong{font-size:12px!important;color:var(--muted)!important}
+#modal #dialog#dialog .codex-bloom-links>.btn{
+ min-height:44px!important;text-align:left!important;padding:10px 12px!important;
+ border-radius:8px!important;border-color:var(--green)!important;
+ background:color-mix(in srgb,var(--green) 9%,var(--panel))!important;
+}
+#modal #dialog#dialog .codex-bloom-links>small{font-size:11px!important}
+@media(max-width:380px){#modal #dialog#dialog:has(.guide611){padding:10px!important}#modal #dialog#dialog .guide611-header{grid-template-columns:52px minmax(0,1fr) 44px!important}#modal #dialog#dialog .guide611-portrait{width:52px!important;height:64px!important}}
+
+/* Composition refinement: keep aligned portrait rows, reduce empty header space. */
+@layer collection-card-art {
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card:not(.premium-compact) .rc5420-header{padding-block:4px!important;}
+ html body #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid) article.creature.premium-card .premium-art{box-shadow:inset 0 0 0 1px #ffffff18,0 2px 5px #0003!important;}
+}
+@media(max-width:749px){
+ #collection#collection .premium-card.premium-cards .rc5420-header{min-height:78px!important;}
+ #collection#collection .premium-card.premium-cards .rc5420-attributes{min-height:32px!important;}
+}
+#modal #dialog#dialog .guide611-entry{background:linear-gradient(145deg,color-mix(in srgb,var(--guide-tone,var(--green)) 7%,var(--panel)),var(--panel))!important;}
+#modal #dialog#dialog .guide611-method{border-bottom:0!important;padding-bottom:2px!important;}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin{scale:.82;}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin[aria-pressed=true]{scale:1;}
+
+/* Match the closed one-card portrait footprint across collection states. */
+@layer showcase-state-layout {
+ #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large .rc5430-incomplete>.rc5431-portrait {
+  aspect-ratio:3/4!important;
+ }
+ #collection#collection#collection#collection#collection#collection#collection#collection :is(#creatures,#otherFullCardGrid).grid[data-layout="large"] article.creature.premium-card.premium-large[data-state="none"] .rc5430-incomplete>.premium-info {
+  align-self:stretch!important;justify-content:space-between!important;
+ }
+}
+#collection#collection .premium-large .showcase-discovery .bloom-acquisition-link,
+#collection#collection .premium-large .showcase-discovery .bloom-acquisition-sublink {
+ display:grid!important;grid-template-columns:minmax(0,1fr) 12px!important;gap:4px 8px!important;
+ text-align:left!important;align-items:center!important;width:100%!important;
+ padding:10px 9px!important;border:1px solid color-mix(in srgb,var(--showcase-edge,var(--line)) 45%,var(--line))!important;
+ border-radius:8px!important;background:color-mix(in srgb,var(--panel2) 55%,transparent)!important;
+}
+#collection#collection .premium-large .showcase-discovery .bloom-acquisition-link .origin-bloom{grid-column:1;grid-row:1;font-size:14px!important;line-height:1.3!important}
+#collection#collection .premium-large .showcase-discovery .bloom-acquisition-link :is(.origin-world,.showcase-region-line){grid-column:1;grid-row:2;font-size:11px!important;line-height:1.35!important}
+#collection#collection .premium-large .showcase-discovery .bloom-acquisition-link:not(:has(.origin-bloom)) .origin-world{grid-row:1}
+#collection#collection .premium-large .showcase-discovery .bloom-info-chevron{grid-column:2;grid-row:1 / span 2;justify-self:end}
+#collection#collection .premium-large .showcase-discovery .bloom-world-picker{margin-top:5px!important}
+#collection#collection .premium-large .showcase-discovery .origin-world>span[aria-hidden=true]{display:none!important}

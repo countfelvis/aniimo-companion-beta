@@ -1,0 +1,35 @@
+#pathfinderDialog{box-sizing:border-box;width:min(720px,94vw);max-height:90dvh;padding:16px;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 18px 80px #0005;font:15px system-ui}
+#pathfinderDialog::backdrop{background:#050b15c7;backdrop-filter:blur(3px)}
+.pf-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.pf-header small{font-size:10px;letter-spacing:.12em;color:var(--green);font-weight:700}.pf-header h2{font:700 clamp(22px,5vw,32px) Georgia,serif;margin:4px 0;color:var(--text)}.pf-header button{min-width:44px;min-height:44px}
+.pf-tabs,.pf-map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.pf-tabs button,.pf-map-links button{min-height:44px;white-space:normal}.pf-tabs button[aria-pressed=true]{border-color:var(--green)!important;color:var(--green);box-shadow:inset 0 -2px var(--green)}
+.pf-body{display:grid;gap:9px}.pf-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pf-metric{min-width:0;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px 4px;display:grid;gap:4px}.pf-metric strong{font:700 clamp(21px,5vw,29px) Georgia,serif;color:var(--yellow)}.pf-metric span,.pf-muted,.pf-count{font-size:12px;color:var(--muted);line-height:1.4}.pf-body h3{font:700 20px Georgia,serif;margin:4px 0}.pf-muted,.pf-count{margin:2px 0}
+#pathfinderDialog .pf-row{width:100%;display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:56px;white-space:normal;background:var(--panel2);border-radius:11px}.pf-mark{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green);font-size:19px}.pf-mark.pf-hunt{color:#bd91dd}.pf-mark.pf-gear,.pf-mark.pf-alpha{color:var(--yellow)}.pf-row-copy{min-width:0;flex:1;display:grid;gap:3px;overflow-wrap:anywhere}.pf-row-copy strong{font-size:14px}.pf-row-copy small,.pf-row-tail small{font-size:11px;color:var(--muted);line-height:1.3}.pf-row-tail{display:flex;align-items:center;gap:5px;max-width:30%;text-align:right}.pf-row-tail .pf-completed{color:var(--green)}.pf-arrow{color:var(--green);font-size:20px}.pf-detail{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pf-primary{min-height:44px;color:var(--green);font-weight:700}.pf-season{display:grid;gap:5px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}.pf-season small{color:var(--muted)}.pf-season .btn{justify-self:start}.pf-filter{display:grid;gap:8px}.pf-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#pathfinderDialog input,#pathfinderDialog select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px}.pf-list{display:grid;gap:6px}.pf-empty{padding:12px;text-align:center;color:var(--muted)}
+@media(max-width:480px){#pathfinderDialog{padding:12px}.pf-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-filter-grid select:last-child{grid-column:1/-1}.pf-row-tail{max-width:26%}}
+/* Season guide uses the collection's established gold and jade roles. */
+#pathfinderDialog .pf-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-season-callout,.pf-season-hero{padding:15px;border:1px solid color-mix(in srgb,var(--yellow) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 8%,var(--panel)),var(--panel2));margin:0}
+.pf-season-hero small{color:var(--green);letter-spacing:.11em;font-size:10px;font-weight:700}.pf-season-hero h3{font-size:25px;color:var(--yellow);margin:7px 0}.pf-season-hero p{margin:0;color:var(--muted);font-size:13px}
+.pf-season-entry{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);min-width:0}.pf-season-entry strong{font:700 17px Georgia,serif}.pf-season-entry small{color:var(--muted);font-size:12px}.pf-season-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pf-season a.btn{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;color:var(--green)}
+.pf-map-links>button:only-child{grid-column:1/-1}
+#pathfinderDialog .pf-map-links{margin-bottom:0}
+#pathfinderDialog .pf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+#pathfinderDialog .pf-season-regions{gap:8px}
+#pathfinderDialog .pf-region-route{align-content:start;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+#pathfinderDialog .pf-region-route:focus{outline:2px solid var(--green);outline-offset:-2px}
+#pathfinderDialog .pf-region-encounter{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+#pathfinderDialog .pf-region-encounter a{color:var(--green);font-size:13px;font-weight:650;line-height:1.3}
+@media(max-width:420px){#pathfinderDialog .pf-season-regions{grid-template-columns:1fr}}
+
+#pathfinderDialog .pf-encounter-top{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 6px}
+#pathfinderDialog .pf-encounter-top .pf-season-jump{min-height:44px;white-space:normal;text-align:left;font-weight:700}
+#pathfinderDialog .pf-encounter-top a{min-height:44px;display:inline-flex;align-items:center;font-size:11px}
+#pathfinderDialog article[data-pf-season-entry]:focus{outline:2px solid var(--green);outline-offset:-2px;border-radius:10px}
+#bloomAtlasDialog#bloomAtlasDialog header .atlas-back{width:auto;flex:none;padding:0 10px!important;white-space:nowrap;font-size:12px}
+.pf-filter-menu summary{box-sizing:border-box;min-height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-weight:650;font-size:13px}
+.pf-filter-menu summary::-webkit-details-marker{display:none}.pf-filter-menu[open] summary{margin-bottom:6px}.pf-map-links:has(.pf-filter-menu[open]){grid-template-columns:1fr}.pf-filter-menu>button{margin-top:6px}
+#pathfinderDialog .pf-encounter:has(button[aria-expanded=true]){border:1px solid color-mix(in srgb,var(--green) 46%,var(--line));border-radius:12px;background:var(--panel2)}
+.pf-encounter .pf-arrow{rotate:90deg}.pf-encounter button[aria-expanded=true] .pf-arrow{rotate:-90deg}.pf-encounter button[aria-expanded=true] .pf-detail{display:none}
+.pf-hunt-brief{padding:4px 12px 10px}.pf-hunt-brief p{margin:5px 0 8px;color:var(--text);font-size:13px;line-height:1.45}
+.pf-hunt-labels,.pf-hunt-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pf-hunt-labels{margin:0 0 8px}.pf-hunt-labels span{border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:11px;color:var(--muted)}
+.pf-hunt-actions .btn{min-height:44px;white-space:normal}.pf-map-precision{flex-basis:100%;font-size:11px;color:var(--muted);order:1}

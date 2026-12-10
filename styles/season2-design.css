@@ -1,0 +1,342 @@
+
+/* Season 2 shared interface system; uses existing light/dark theme tokens. */
+:root{--s2-radius:12px;--s2-space:8px;--s2-rule:color-mix(in srgb,var(--line) 75%,transparent)}
+#collectionActiveFilters:empty{display:none}
+#collectionActiveFilters{margin:7px 0 10px}
+#collectionActiveFilters .active-filter-chips{display:flex;gap:5px;flex-wrap:wrap}
+#collectionActiveFilters button,#collectionFilterPanel .filter-quick button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;color:var(--text);padding:7px 11px;min-height:36px;font-size:12px}
+#collectionFilterPanel .filter-quick button[aria-pressed=true],#collectionActiveFilters button{background:color-mix(in srgb,var(--green) 13%,var(--panel));color:var(--green);border-color:var(--green)}
+#collectionFilterPanel#collectionFilterPanel:not(.hide){position:fixed!important;inset:auto 12px 12px auto!important;width:min(410px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;z-index:1001!important;margin:0!important;border:1px solid var(--line)!important;background:var(--panel)!important;border-radius:16px!important;box-shadow:0 16px 60px #0007!important;transform:none!important}
+body.collection-filter-open{overflow:hidden!important}
+body.collection-filter-open::after{content:"";position:fixed;inset:0;background:#0008;z-index:1000;pointer-events:auto}
+#collectionFilterPanel#collectionFilterPanel .multi-filter-top{display:flex!important;align-items:center;gap:9px;padding:12px 16px!important;border-bottom:1px solid var(--s2-rule)}
+#collectionFilterPanel .multi-filter-top strong{flex:1;font:700 22px/1.2 Georgia,serif;color:var(--yellow)}
+#collectionFilterPanel .multi-filter-top button{min-height:44px;min-width:44px;border:0!important;background:none!important;color:var(--muted)}
+#collectionFilterPanel .filter-close{font-size:22px}
+#collectionFilterPanel .filter-scroll{padding:8px 16px!important}
+#collectionFilterPanel .filter-quick{padding:5px 0 12px;display:grid;gap:8px;border-bottom:1px solid var(--s2-rule)}
+#collectionFilterPanel .filter-quick small{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+#collectionFilterPanel .filter-quick>div{display:flex;flex-wrap:wrap;gap:5px}
+#collectionFilterPanel#collectionFilterPanel .filter-accordion{background:none!important;border:0!important;border-bottom:1px solid var(--s2-rule)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+#collectionFilterPanel#collectionFilterPanel .filter-accordion>summary{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;min-height:44px!important;display:flex!important;align-items:center;gap:9px}
+#collectionFilterPanel .filter-accordion>summary strong{flex:1;font-size:14px!important;font-weight:600!important}
+#collectionFilterPanel .filter-accordion-body{padding:3px 0 10px!important}
+#collectionFilterPanel#collectionFilterPanel .multi-filter-option{border-radius:7px!important;min-height:40px!important;background:transparent!important}
+#collectionFilterPanel#collectionFilterPanel .multi-filter-option:has(input:checked){background:color-mix(in srgb,var(--green) 12%,var(--panel))!important;border-color:var(--green)!important}
+#collectionFilterPanel .filter-preset-disclosure{margin:10px 0;border-bottom:1px solid var(--s2-rule)}
+#collectionFilterPanel .filter-preset-disclosure>summary{padding:10px 0;cursor:pointer;color:var(--muted);font-size:13px}
+#collectionFilterPanel .collection-preset-bar{display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding:6px 0!important;border:0!important}
+#collectionFilterPanel .collection-preset-bar select{flex:1 1 100%;min-height:44px}
+#collectionFilterPanel .collection-preset-bar button{flex:1;min-height:40px}
+#collectionFilterPanel .filter-footer{padding:10px 16px!important}
+#collectionFilterPanel .multi-filter-done{background:var(--green)!important;color:var(--bg)!important;border:0!important;border-radius:9px!important;font-weight:750!important}
+@media(max-width:749px){
+ body.collection-filter-open #tabs{visibility:hidden!important}
+ #collectionFilterPanel#collectionFilterPanel:not(.hide){inset:auto 0 0!important;width:100%!important;max-width:100%!important;max-height:calc(100dvh - max(18px,env(safe-area-inset-top)))!important;border-radius:20px 20px 0 0!important;padding-bottom:env(safe-area-inset-bottom)!important}
+ #collectionFilterPanel .multi-filter-top::before{content:"";position:absolute;top:5px;left:calc(50% - 16px);width:32px;height:3px;background:var(--line);border-radius:3px}
+}
+/* Acquisition module: one complete clickable surface, with separate world switch. */
+@layer uniform-single-card{
+ #collection .premium-card .card-destination{padding:0!important;margin:0!important;border:0!important;min-width:0!important}
+ #collection .premium-card .card-destination-button{display:block!important;min-height:0!important;width:100%!important;padding:9px!important;text-align:left!important;border:1px solid color-mix(in srgb,var(--showcase-edge,var(--line)) 42%,var(--line))!important;border-radius:9px!important;background:color-mix(in srgb,var(--showcase-edge,var(--panel2)) 7%,var(--panel))!important}
+ #collection .premium-card .card-destination-copy{display:grid!important;gap:3px!important;min-width:0!important}
+ #collection .premium-card .card-destination-copy strong{font-weight:700!important;line-height:1.2!important;overflow-wrap:anywhere}
+ #collection .premium-card .destination-eyebrow{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:9px;letter-spacing:.065em;text-transform:uppercase}
+ #collection .premium-card .destination-eyebrow svg{width:12px;height:12px}
+ #collection .premium-card .destination-action{display:flex!important;justify-content:space-between;align-items:center;gap:4px;margin-top:3px;padding-top:5px;border-top:1px solid var(--s2-rule);font-size:10px;color:var(--green)}
+ #collection .premium-card .destination-availability{font-size:10px!important;color:var(--muted)}
+ #collection .premium-card .destination-availability:is([data-status=active],[data-status=permanent]){color:var(--green)!important}
+ #collection .premium-card .destination-availability:is([data-status=ended],[data-status=upcoming]){color:var(--yellow)!important}
+ #collection .premium-card .destination-switch{display:block;min-height:32px;padding:3px 0;border:0;background:transparent;color:var(--muted);font-size:10px}
+ #collection .premium-large .showcase-discovery.showcase-summary{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+ #collection .premium-large .rc5432-side-equipment{border-top:0!important;padding-top:0!important;margin-top:auto!important}
+ #collection .premium-cards .destination-action{font-size:9px}
+}
+#modal #dialog#dialog .guide611-entry{border:0!important;border-bottom:1px solid var(--s2-rule)!important;border-radius:0!important;background:none!important;padding:8px 0 12px!important;gap:7px!important}
+#modal #dialog#dialog .guide611-header{padding-bottom:8px!important}
+#modal #dialog#dialog .guide611-instructions ol{margin:4px 0;padding-left:20px}
+#modal #dialog#dialog .guide611-instructions li{margin:4px 0;line-height:1.4}
+#modal #dialog#dialog .acq-modal-close{background:transparent!important;border-color:transparent!important}
+#modal #dialog#dialog .codex-bloom-links>.btn{font-size:13px!important;border-radius:9px!important}
+#items .equipment-dashboard,#upgrades .upgrade-section,#settings .settings-card,#battle .bh-body{border-radius:var(--s2-radius)!important}
+#dialog .studio-edit-list button{border-radius:9px!important}
+#dialog :is(.btn,.studio-edit-list button),#items .btn,#upgrades .btn,#battle .btn{transition:background-color .15s,border-color .15s}
+@media(prefers-reduced-motion:reduce){#dialog *,#collectionFilterPanel *,#bloomAtlasDialog *{transition:none!important;animation:none!important}}
+/* Map surface and contextual sheet. */
+#bloomAtlasDialog#bloomAtlasDialog{background:var(--panel)!important;padding:12px!important}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world{border:0!important;background:var(--bg)!important;padding:3px!important;gap:3px!important}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world button{border:0!important;background:transparent!important;border-radius:8px!important;min-height:44px}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-world button[aria-pressed=true]{background:color-mix(in srgb,var(--green) 14%,var(--panel))!important;color:var(--green)!important}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-map-shell{position:relative;display:grid;gap:5px}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-map-controls{position:absolute!important;top:8px;right:8px;display:grid!important;grid-template-columns:38px!important;gap:4px!important;z-index:5}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-map-controls .btn{min-height:38px!important;min-width:38px!important;width:38px!important;background:#142a36ef!important;color:#f4f5f2!important;border:1px solid #82969e!important;padding:0!important}
+#bloomAtlasDialog .bloom-atlas-pin[aria-pressed=true]::after{content:attr(data-bloom-name);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:155px;padding:4px 7px;background:#142a36f5;color:#f4dbac;border:1px solid #d2b77e;border-radius:5px;font:600 10px/1.2 system-ui;white-space:normal;pointer-events:none}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-detail{border:0!important;background:transparent!important;padding:7px 0!important;gap:9px!important}
+#bloomAtlasDialog .bloom-hunt-targets{border-top:1px solid var(--s2-rule);padding-top:8px}
+#bloomAtlasDialog .bloom-hunt-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px!important;border:0!important;background:var(--panel2)!important;border-radius:9px}
+#bloomAtlasDialog .bloom-hunt-row img{width:48px;height:48px;object-fit:contain}
+#bloomAtlasDialog .bloom-hunt-copy{display:grid;gap:3px}
+#bloomAtlasDialog .atlas-directory .bloom-atlas-row{border:0!important;border-bottom:1px solid var(--s2-rule)!important;border-radius:0!important;background:none!important;padding:8px 4px!important}
+#bloomAtlasDialog .atlas-directory .bloom-atlas-row[aria-pressed=true]{color:var(--green)}
+
+/* Final screenshot review: composition, region control and combat reference. */
+@layer uniform-single-card{
+ #collection .premium-card .card-destination{position:relative!important}
+ #collection .premium-card .card-destination-copy strong{color:var(--text)!important}
+ #collection .premium-card .card-destination:has(.destination-region-select) .card-destination-button{padding-bottom:34px!important}
+ #collection .premium-card .destination-region-select{position:absolute;bottom:5px;left:8px;right:8px;display:block;z-index:2}
+ #collection .premium-card .destination-region-select select{width:100%;min-width:0;padding:4px 5px;border:0;border-top:1px solid var(--s2-rule);background:transparent;color:var(--text);font-size:11px;min-height:27px}
+ #collection .premium-large .rc5430-incomplete>.premium-info{display:flex!important;flex-direction:column!important;gap:8px!important}
+ #collection .premium-large .rc5430-incomplete .showcase-discovery{flex:1!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+ #collection .premium-large .showcase-discovery .card-destination{flex:1!important;display:flex!important}
+ #collection .premium-large .showcase-discovery .card-destination-button{height:100%!important}
+ #collection .premium-large .showcase-discovery .card-destination-copy{height:100%!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:5px!important}
+ #collection .premium-large .destination-action{margin-top:auto!important}
+ #collection .premium-large .rc5432-side-equipment{flex:none!important}
+ @media(max-width:749px){
+ #collection .premium-cards .rc5420-header{height:auto!important;min-height:84px!important;max-height:none!important;grid-template-rows:auto auto auto!important;align-content:start!important;gap:5px!important}
+ #collection .premium-cards .rc5420-bottom{min-height:0!important;padding-bottom:4px!important}
+ #collection .premium-cards .rc5420-attributes{min-height:0!important}
+ #collection .premium-cards .rc5420-name{min-height:0!important}
+ #collection .premium-compact .density-form-row{margin-top:2px!important}
+ /* Species-specific initial framing, limited to standard artwork; user-selected custom art is preserved. */
+ #collection .premium-cards[data-species="Stellarys"] .premium-art[data-built-in-basic] img.creature-art{object-fit:contain!important;transform:scale(1.13)!important;transform-origin:50% 65%!important}
+ #collection :is(.premium-cards,.premium-compact)[data-species="Pouchwisp"] :is(.premium-art,.portrait) img.creature-art{object-fit:contain!important;transform:translateY(7%) scale(.94)!important}
+ #collection :is(.premium-cards,.premium-compact)[data-species="Glameep"] :is(.premium-art,.portrait) img.creature-art{object-fit:contain!important;transform:scale(.83)!important;transform-origin:center!important}
+ #collection .premium-compact[data-species="Glacy"] :is(.premium-art,.portrait) img.creature-art{object-fit:contain!important;transform:scale(.9)!important}
+ #collection .premium-compact[data-species="Turbo"] :is(.premium-art,.portrait) img.creature-art{object-fit:contain!important;transform:scale(.92)!important}
+ #collection .premium-cards[data-species="Cornet"] .premium-art[data-built-in-basic] img.creature-art{object-fit:contain!important;transform:scale(1.07)!important}
+ #collection .toolbar:has(>#favoritesOnly){top:env(safe-area-inset-top,0px)!important}
+ }
+ /* Matchup reference: use neutral surfaces, compact readable damage groups. */
+ #elementMatchups{padding:0!important;border-radius:12px!important;background:var(--panel)!important;overflow:hidden!important}
+ #elementMatchups .matchup-header{padding:9px 12px!important;gap:7px!important;background:transparent!important;border-bottom:1px solid var(--s2-rule)!important}
+ #elementMatchups .element-matchup-title{font-size:17px!important;line-height:1.2!important}
+ #elementMatchups .matchup-kicker{font-size:10px!important;letter-spacing:.04em}
+ #elementMatchups .matchup-close{min-height:36px!important;min-width:36px!important;border:0!important;background:transparent!important}
+ #elementMatchups .matchup-section{padding:9px 12px!important;margin:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--s2-rule)!important}
+ #elementMatchups .matchup-section h4{font-size:16px!important;margin:0 0 6px!important;line-height:1.2!important}
+ #elementMatchups .matchup-section-heading{margin:0 0 5px!important}
+ #elementMatchups .matchup-columns{gap:6px!important}
+ #elementMatchups .matchup-card{border:0!important;border-radius:7px!important;padding:6px!important;background:color-mix(in srgb,var(--panel2) 55%,transparent)!important}
+ #elementMatchups .matchup-row{border:0!important;box-shadow:none!important;padding:5px!important;gap:4px!important;background:transparent!important}
+ #elementMatchups .matchup-row-label{font-size:11px!important;line-height:1.25!important}
+ #elementMatchups .matchup-result{gap:5px!important;align-items:center!important;flex-wrap:wrap!important}
+ #elementMatchups .matchup-multiplier{font-size:15px!important;line-height:1.2!important;white-space:nowrap!important}
+ #elementMatchups .matchup-icons{gap:4px!important}
+ #elementMatchups .matchup-icon{min-width:28px!important;min-height:28px!important;width:28px!important;height:28px!important;padding:0!important}
+ #elementMatchups .matchup-icon .element-mark{width:23px!important;height:23px!important}
+ #elementMatchups .matchup-view-switch{padding:2px!important;margin:4px 0 7px!important;border:0!important;border-radius:7px!important;background:var(--bg)!important}
+ #elementMatchups .matchup-view-switch button{min-height:36px!important;padding:4px!important;font-size:12px!important;border:0!important;border-radius:5px!important}
+ #elementMatchups .matchup-view-switch button[aria-pressed=true]{background:var(--panel2)!important;color:var(--text)!important}
+ #elementMatchups .matchup-attack-heading{padding:0 0 5px!important;margin:0!important}
+ #elementMatchups .matchup-type-heading{font-size:13px!important;margin:0!important}
+ #elementMatchups .matchup-move-names{font-size:10px!important;line-height:1.35!important;margin:3px 0!important}
+}
+#bloomAtlasDialog#bloomAtlasDialog header button{background:transparent!important;border-color:transparent!important}
+#bloomAtlasDialog .bloom-hunt-filter{font-size:11px!important;color:var(--muted)}
+#bloomAtlasDialog .bloom-hunt-filter input{width:16px!important;height:16px!important}
+#bloomAtlasDialog .atlas-directory[hidden]{display:none!important}
+@media(pointer:coarse){#collection .showcase-source-badge:focus:not(:focus-visible),#collection .premium-type-trigger:focus:not(:focus-visible){outline:none!important}}
+
+/* Compact acquisition and responsive portrait composition. */
+@layer uniform-single-card{
+ #collection .premium-large .rc5430-incomplete .showcase-discovery,
+ #collection .premium-large .showcase-discovery .card-destination{flex:0 0 auto!important;min-height:0!important;height:auto!important}
+ #collection .premium-card .card-destination-button,
+ #collection .premium-large .showcase-discovery .card-destination-button{height:auto!important;min-height:0!important;padding:10px 12px!important;border:0!important;border-left:2px solid color-mix(in srgb,var(--showcase-edge,var(--line)) 65%,var(--line))!important;background:color-mix(in srgb,var(--showcase-edge,var(--panel2)) 5%,var(--panel))!important;border-radius:6px!important}
+ #collection .premium-large .showcase-discovery .card-destination-copy,
+ #collection .premium-card .card-destination-copy{height:auto!important;display:grid!important;gap:4px!important;align-content:start!important}
+ #collection .premium-card .destination-action{margin-top:4px!important;padding-top:5px!important;line-height:1.3!important}
+ #collection .premium-card .card-destination:has(.destination-region-select) .card-destination-button{padding-bottom:10px!important}
+ #collection .premium-card .destination-region-select{position:static!important;display:block!important;margin:4px 0 0!important}
+ #collection .premium-card .destination-region-select select{border:0!important;background:transparent!important;padding:3px 8px!important;min-height:32px!important;font:inherit!important;font-size:11px!important;color:var(--muted)!important}
+ #collection .premium-large .rc5432-side-equipment{margin-top:8px!important}
+ @media(max-width:749px){
+  #collection .premium-cards[data-species="Glameep"] :is(.premium-art,.portrait) img.creature-art{transform:scale(1.15)!important;transform-origin:50% 50%!important;object-position:center!important}
+  #collection .premium-compact[data-species="Glacy"] :is(.premium-art,.portrait) img.creature-art{transform:translateY(-7%) scale(.68)!important;transform-origin:50% 50%!important;object-position:center!important}
+  #collection .premium-compact .density-form-row{margin-top:0!important}
+ }
+ #elementMatchups .matchup-section h4{font:650 14px/1.25 system-ui,sans-serif!important;letter-spacing:.015em!important}
+ #elementMatchups .matchup-card{padding:4px!important}
+ #elementMatchups .matchup-section{padding:8px 12px!important}
+}
+
+/* Card finish: content-led acquisition, consistent headers and quieter controls. */
+@layer uniform-single-card{
+ #collection .premium-card .card-destination-button{position:relative!important;padding:10px 26px 10px 11px!important;text-align:left!important}
+ #collection .premium-card .card-destination-button::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font:500 20px/1 system-ui;color:var(--muted);pointer-events:none}
+ #collection .premium-card .destination-eyebrow{font-weight:650!important;color:color-mix(in srgb,var(--showcase-edge,var(--green)) 75%,var(--text))!important;letter-spacing:.045em!important}
+ #collection .premium-card .card-destination-copy strong{font-size:clamp(12px,3.1cqw,18px)!important;line-height:1.22!important}
+ #collection .premium-card .destination-action{display:none!important}
+ #collection .premium-card .destination-availability{display:flex!important;align-items:center!important;gap:5px!important;padding-top:5px!important;margin-top:3px!important;border-top:1px solid var(--s2-rule)!important}
+ #collection .premium-card .destination-availability::before{content:"";width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}
+ #collection .premium-card .destination-region-select{margin:3px 0 0!important}
+ #collection .premium-card .destination-region-select select{border:1px solid var(--s2-rule)!important;border-radius:6px!important;min-height:34px!important;width:100%!important}
+ #collection .premium-card .card-destination-button:focus-visible{outline:2px solid var(--green)!important;outline-offset:2px!important}
+ #collection .premium-card .premium-personality-group{min-width:0!important}
+ #collection .premium-card .rc5420-attributes{align-items:center!important}
+ #collection .premium-card .rc5432-side-equipment{min-width:0!important}
+ @media(max-width:749px){
+  #collection .premium-cards .rc5420-header{box-sizing:border-box!important;flex:none!important;height:128px!important;min-height:128px!important;max-height:128px!important;align-content:start!important}
+  #collection .premium-cards .rc5420-bottom{min-height:40px!important}
+  #collection .premium-cards .rc5420-attributes{align-content:flex-start!important}
+  #collection .premium-compact .density-mini-body{gap:3px!important}
+  #collection .premium-compact .density-mini-tools{margin-top:3px!important}
+ }
+}
+
+/* RC collection finish: preserve type-coded frames, remove redundant bevels. */
+@layer uniform-single-card{
+ #collection .creature.premium-card .rc548-inset{box-shadow:none!important;border-color:color-mix(in srgb,var(--showcase-edge,var(--line)) 20%,transparent)!important}
+ #collection .creature.premium-card .rc529-shell{box-shadow:none!important}
+ #collection .premium-card .premium-type-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:3px!important;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:none!important;border-radius:999px!important;background:color-mix(in srgb,var(--panel) 88%,transparent)!important}
+ #collection .premium-card .premium-type-trigger .element-chip{border:0!important;box-shadow:none!important;padding:0!important;background:none!important}
+ #collection .premium-card .premium-type-trigger .element-mark{box-shadow:none!important;outline:0!important}
+ #collection .premium-card .battle631-power{align-items:baseline!important;gap:5px!important}
+ #collection .premium-card .battle631-power>strong,#collection .premium-card .dossier-mini-power>strong{font-variant-numeric:tabular-nums;letter-spacing:-.025em!important;line-height:1.05!important}
+ #collection .premium-card .rc401-rank-level{gap:5px!important;align-items:center!important}
+ #collection .premium-card .battle631-stars{letter-spacing:.01em!important;white-space:nowrap!important}
+ #collection .premium-card .premium-item-button{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;text-align:left!important;min-width:0!important}
+ #collection .premium-card .premium-item-copy{display:grid!important;gap:2px!important;min-width:0!important}
+ #collection .premium-card .premium-item-copy strong{line-height:1.2!important;overflow-wrap:anywhere!important}
+ #collection .premium-card .premium-item-state{display:flex!important;align-items:center!important;gap:4px!important;line-height:1.2!important}
+ #collection .premium-card .premium-item-lock{width:12px!important;height:12px!important;flex:none!important}
+ #collection .premium-card .premium-held-icon{box-shadow:none!important;border-radius:8px!important}
+ #collection .premium-card .dossier-item-arrow{color:var(--muted)!important;font-weight:400!important}
+ #collection .premium-card .showcase-move-panel .rc527-combat{box-shadow:none!important;border:1px solid var(--s2-rule)!important;border-radius:9px!important}
+ #collection .premium-card .showcase-move-panel .rc527-ultimate{box-shadow:none!important;border-radius:9px!important}
+ #collection .premium-card :is(.premium-item-button,.premium-type-trigger,.battle-quick-edit,.showcase-move-toggle):focus-visible{outline:2px solid var(--green)!important;outline-offset:2px!important}
+ @media(max-width:749px){
+  #collection .premium-card .battle631-power>span{font-size:clamp(9px,2.3vw,12px)!important;letter-spacing:.045em!important}
+  #collection .premium-card .battle631-stars{font-size:clamp(12px,3vw,17px)!important}
+  #collection .premium-card .rc401-rank-level{flex-wrap:wrap!important}
+  #collection .premium-card .rc5432-side-equipment .premium-item-button{gap:6px!important}
+  #collection .premium-card .rc5432-side-equipment .premium-item-copy strong{font-size:clamp(12px,3.1vw,16px)!important}
+ }
+}
+@media(max-width:749px){
+ body #tabs#tabs{padding-block:4px!important;min-height:0!important;box-shadow:0 4px 18px #0005!important}
+ body #tabs#tabs>button{min-height:44px!important;padding-block:5px!important;gap:3px!important}
+ body #tabs#tabs>button .nav-symbol{width:21px!important;height:21px!important}
+ body #tabs#tabs>button .nav-symbol svg{width:21px!important;height:21px!important}
+}
+
+/* Season guide and read-only innate upgrade planner. */
+#season2Preview .season2-content{display:grid;gap:10px}
+#season2Preview .s2-season-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:7px 16px}
+#season2Preview .s2-season-toolbar>small{font-size:11px;padding-bottom:4px}
+#season2Preview .s2-season-filter{display:grid;gap:3px;flex:1;max-width:320px;color:var(--muted);font-size:11px;font-weight:650}
+#season2Preview .s2-season-filter select{width:100%;min-height:44px;font-size:16px}
+#season2Preview .season2-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:7px}
+#season2Preview .s2-season-entry{min-width:0;border:1px solid var(--s2-rule);border-radius:9px;background:var(--panel);overflow:hidden}
+#season2Preview .s2-season-entry>.s2-season-row{display:grid;grid-template-columns:minmax(0,1fr) auto 9px;align-items:center;gap:9px;padding:10px;min-height:57px;list-style:none;background:none;border:0}
+#season2Preview .s2-season-row::-webkit-details-marker,#season2Preview .s2-season-notes>summary::-webkit-details-marker{display:none}
+#season2Preview .s2-season-heading,#season2Preview .s2-season-meta{display:grid;gap:3px;min-width:0}
+#season2Preview .s2-season-heading strong{font-size:15px;line-height:1.15;color:var(--text)}
+#season2Preview .s2-season-heading small,#season2Preview .s2-season-context{font-size:11px;line-height:1.25;color:var(--muted)}
+#season2Preview .s2-season-meta{text-align:right}
+#season2Preview .s2-season-status{justify-self:end;padding:2px 5px;border:1px solid currentColor;border-radius:4px;color:var(--muted);font-size:10px;font-weight:650;line-height:1.1}
+#season2Preview .s2-season-status[data-status=live]{color:var(--green)}
+#season2Preview .s2-season-status[data-status=upcoming]{color:var(--yellow)}
+#season2Preview .s2-season-card-chevron{font-size:17px;color:var(--muted)}
+#season2Preview .s2-season-entry[open] .s2-season-card-chevron{transform:rotate(90deg)}
+#season2Preview .s2-season-details{display:grid;gap:6px;padding:9px 10px;border-top:1px solid var(--s2-rule);color:var(--muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#season2Preview .s2-season-details p,#season2Preview .s2-season-notes-body p{margin:0}
+#season2Preview .s2-season-windows{margin:0;padding-inline-start:16px}
+#season2Preview .s2-season-actions{display:flex;flex-wrap:wrap;gap:7px}
+#season2Preview .s2-season-actions .btn{flex:1;min-width:min(100%,185px);min-height:44px}
+#season2Preview .s2-season-notes{border-top:1px solid var(--s2-rule)}
+#season2Preview .s2-season-notes>summary{justify-content:flex-start;gap:6px;padding:9px 2px;min-height:44px;color:var(--muted);font-size:12px;list-style:none}
+#season2Preview .s2-season-notes>summary::before{content:"›";font-size:17px}
+#season2Preview .s2-season-notes[open]>summary::before{transform:rotate(90deg)}
+#season2Preview .s2-season-notes-body{display:grid;gap:6px;padding:0 2px 8px;line-height:1.4;font-size:12px}
+#season2Preview :is(.s2-season-row,.s2-season-notes>summary):focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+@media(max-width:749px){
+ #season2Preview .season2-grid{grid-template-columns:minmax(0,1fr)}
+ #season2Preview .s2-season-filter{flex:1 0 100%;max-width:none}
+ #season2Preview .s2-season-toolbar>small{padding-bottom:0}
+}
+.s2-mark-dialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px}
+.s2-mark-dialog::backdrop{background:#0009}
+.s2-mark-dialog h2{margin:0 0 8px;font:700 23px/1.2 Georgia,serif}
+.s2-mark-dialog>select,.s2-mark-dialog>.btn{width:100%;min-height:44px;margin:8px 0}
+.s2-mark-grid{display:grid;gap:5px;margin:8px 0}
+.s2-mark-row{display:grid;grid-template-columns:1fr 80px 44px;align-items:center;gap:8px;border-bottom:1px solid var(--s2-rule);padding:4px 0}
+.s2-mark-row input[type=number]{width:100%;min-height:40px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px}
+.s2-mark-row input[type=checkbox]{width:20px;height:20px;justify-self:center;accent-color:var(--green)}
+.s2-mark-result{padding:10px;border-left:2px solid var(--green);background:var(--bg);line-height:1.5;font-size:13px}
+
+/* Seasonal collection status and Studio shortcut. */
+#season2Preview .s2-season-progress{font-weight:650;color:var(--text)}
+#dialog .s2-studio-mark{display:block;width:100%;min-height:44px;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--green);background:var(--panel2)}
+#dialog .s2-studio-mark:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Keep Glameep's tall standard portrait inside the mini binder's actual portrait window. */
+@layer uniform-single-card {
+ @media(max-width:749px){
+  #collection article.creature.premium-card.premium-compact[data-species="Glameep"]>.premium-art[data-built-in-basic] .art-window>img.creature-art{
+   box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+   position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center!important;
+   transform:none!important;translate:none!important;scale:1!important;padding:8% 8% 18%!important;
+  }
+  /* The default Stellarys image is 512px tall; remove its intrinsic grid growth. */
+  #collection article.creature.premium-card:is(.premium-cards,.premium-compact)[data-species="Stellarys"]>.premium-art[data-built-in-basic] .art-window>img.creature-art{
+   box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+   position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center!important;
+   transform:none!important;translate:none!important;scale:1!important;padding:5% 5% 10%!important;
+  }
+ }
+}
+
+/* Acquisition reads like a small field-guide entry, not a second card. */
+@layer uniform-single-card {
+ #collection .premium-card .card-destination-button {
+  grid-template-columns:minmax(0,1fr)!important;
+  min-height:44px!important;
+  padding:8px 22px 8px 9px!important;
+  border-left-width:1px!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--showcase-edge,var(--green)) 9%,var(--panel)),var(--panel))!important;
+ }
+ #collection .premium-large .showcase-discovery .card-destination-button {
+  min-height:44px!important;
+  padding:8px 22px 8px 9px!important;
+  border-left-width:1px!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--showcase-edge,var(--green)) 9%,var(--panel)),var(--panel))!important;
+ }
+ #collection .premium-card .card-destination-button::after{right:7px;font-size:17px}
+ #collection .premium-card .card-destination-copy {
+  grid-column:1/-1!important;
+  justify-self:stretch!important;
+  gap:2px!important;
+ }
+ #collection .premium-card .destination-eyebrow {
+  display:flex!important;align-items:center;gap:4px;
+  line-height:1.18;letter-spacing:.06em!important;
+ }
+ #collection .premium-card .destination-eyebrow svg {width:11px;height:11px;flex:none}
+ #collection .premium-card .card-destination-copy strong {line-height:1.16!important}
+ #collection .premium-card .card-destination-copy small {line-height:1.22!important}
+ #collection .premium-card .destination-availability {
+  margin:2px 0 0!important;padding:0!important;border:0!important;
+ }
+ #collection .premium-card .destination-availability[data-status="ended"] {color:var(--muted)!important}
+ #collection .premium-card .destination-region-select {margin:4px 0 0!important}
+ #collection .premium-card .destination-region-select select {
+  min-height:34px!important;border:1px solid var(--s2-rule)!important;
+  background:color-mix(in srgb,var(--panel2) 75%,transparent)!important;
+ }
+ #collection .premium-cards .card-destination + .card-acquisition-hint:has(>span:only-child) {display:none!important}
+ #collection .premium-compact .density-mini-tools .showcase-source-badge {
+  background:color-mix(in srgb,var(--acq-tone,var(--green)) 9%,var(--panel))!important;
+ }
+ @media(max-width:749px) {
+  #collection :is(#creatures,#otherFullCardGrid)[data-layout="large"] article.premium-large
+    .rc5430-incomplete>.premium-info:has(.card-destination):not(:has(.showcase-build-action)) {
+   justify-content:center!important;gap:8px!important;
+  }
+  #collection .premium-large .premium-info:has(.card-destination) .rc5432-side-equipment {margin-top:0!important}
+  #collection .premium-cards .premium-info:has(>.card-destination){justify-content:center!important;gap:7px!important}
+  #collection .premium-cards .premium-info:has(>.card-destination)>.premium-equipment{margin-top:0!important}
+ }
+}

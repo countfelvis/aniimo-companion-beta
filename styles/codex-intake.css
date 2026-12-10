@@ -1,0 +1,97 @@
+:root{--codex-ink:#101923;--codex-card:#192633;--codex-raised:#263747;--codex-gold:#e9cda0;--codex-mint:#8ed1bd;--codex-violet:#c89ae5;--codex-amber:#dda66f;--codex-red:#df7979}
+#dialog:has([data-quick-start="1"]) .codex-scan{width:100%;margin:0 0 10px;color:var(--codex-mint);border-color:var(--codex-mint);min-height:44px}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice{display:flex!important;position:relative;flex-direction:column;justify-content:center;align-items:center;min-width:0;gap:4px;padding:8px 4px!important;min-height:116px;text-align:center;margin:0!important}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice[hidden]{display:none!important}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice input{position:absolute!important;top:5px;right:5px;z-index:1;width:20px;height:20px;margin:0}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice-portrait{width:64px!important;height:64px!important;max-width:100%}
+#dialog:has([data-quick-start="1"]) :is(#intakePrismGallery,.codex-gallery) .bulk-choice-name{font-size:12px!important;display:flex;flex-direction:column;align-items:center;white-space:normal;overflow-wrap:anywhere}
+#dialog:has([data-quick-start="1"]) .bulk-choice-number{font-size:10px!important}
+#dialog:has([data-quick-start="1"]) .codex-select-actions{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+#dialog:has([data-quick-start="1"]) .codex-select-actions .btn{flex:1;font-size:12px;min-height:44px}
+#intakeOther summary{cursor:pointer;padding:13px 0;color:var(--codex-violet)}
+#quickEquipmentSearch{width:100%;margin-bottom:10px}
+.codex-wild{border:1px solid var(--codex-mint);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:10px}
+.codex-wild-heading{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--codex-mint)}
+.codex-wild p{margin:0}.codex-condition{font-weight:600}.codex-coordinates{display:grid;gap:4px;font-variant-numeric:tabular-nums}.codex-map-link{display:block;text-align:center;white-space:normal;min-height:44px}
+
+/* Keep the gallery and row tracks in agreement when the modal narrows. */
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery){
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+}
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery) .bulk-choice{
+ grid-template: "art name check" auto "art code check" auto / 44px minmax(0,1fr) 24px!important;
+ gap:1px 8px!important;text-align:start;margin:0!important;
+}
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery) .bulk-choice-portrait{grid-area:art!important}
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery) .bulk-choice-name{grid-area:name!important;display:block}
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery) .bulk-choice-number{grid-area:code!important}
+html body #modal.modal #dialog.dialog:has(>[data-quick-start="1"]) #bulklist :is(#intakePrismGallery,.codex-gallery) input[type=checkbox]{grid-area:check!important;justify-self:end}
+html body #modal.modal #dialog.dialog#dialog:has(.first-setup-head) [data-quick-upload].btn.primary small{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+.scan-example{margin:6px 0 10px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.scan-example summary{cursor:pointer;font-weight:700}
+.scan-example-frame{margin:8px 0 0}
+.scan-example-frame img{display:block;width:min(100%,320px);height:auto;margin:auto;border:1px solid var(--line);border-radius:7px}
+.scan-example-frame figcaption{margin:6px 0 0;color:var(--muted);line-height:1.4}
+.showcase-checklist{margin:0;color:var(--muted)}
+.showcase-checklist>summary{cursor:pointer;font-size:12px;padding:5px 2px;min-height:28px}
+#collection #catchOnboarding.is-resume:not([hidden]){display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:9px!important;padding:8px 10px!important;margin:6px 0 10px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--panel)!important}
+#collection #catchOnboarding.is-resume .onboarding-copy{flex:1 1 auto!important;width:auto!important;min-width:0;display:grid!important;gap:2px;margin:0!important}
+#collection #catchOnboarding.is-resume .onboarding-copy strong{font-size:13px;line-height:1.25}
+#collection #catchOnboarding.is-resume .onboarding-copy span{display:block!important;font-size:10px;color:var(--muted)}
+#collection #catchOnboarding.is-resume .onboarding-actions{display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;width:auto!important;gap:4px!important;margin:0!important}
+#collection #catchOnboarding.is-resume .onboarding-actions .primary{flex:none!important;min-height:38px!important;padding:5px 8px!important;white-space:nowrap}
+#collection #catchOnboarding.is-resume .onboarding-skip{min-height:38px!important;padding:5px 6px!important;color:var(--muted)!important}
+.showcase-checklist>summary{display:flex;align-items:center;min-height:36px;gap:5px;list-style:none;font-size:11px}
+.showcase-checklist>summary::-webkit-details-marker{display:none}
+.showcase-checklist>summary::before{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+.showcase-checklist[open]>summary::before{transform:rotate(45deg)}
+#dialog :is(.appearance-select-photo:has(>img[data-look-framed]),.look-preview-art){overflow:hidden}
+#dialog .look-preview-art{width:min(100%,clamp(130px,38vh,250px));aspect-ratio:1;align-self:center}
+#dialog :is(.appearance-select-photo>img[data-look-framed],.look-preview-art>img){display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;object-fit:contain!important;transform-origin:0 0!important;transform:translate(var(--look-x),var(--look-y)) scale(var(--look-scale))!important;scale:none!important;translate:none!important}
+
+/* Matte collector pilot: only these exact Prismana cards in the one- and two-card layouts. */
+@layer uniform-single-card {
+ #collection :is(#creatures,#otherFullCardGrid)[data-layout="large"]>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]),
+ #collection :is(#creatures,#otherFullCardGrid)[data-layout="cards"]>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]){
+  --matte-face:var(--panel);
+  --matte-rim:color-mix(in srgb,var(--showcase-foil-primary,#879197) 56%,var(--matte-face));
+  --matte-corner:color-mix(in srgb,var(--showcase-foil-secondary,var(--showcase-foil-primary,#879197)) 65%,var(--matte-face));
+  --matte-rule:color-mix(in srgb,var(--showcase-foil-primary,#879197) 23%,var(--line));
+  border:5px solid transparent!important;
+  border-image:none!important;
+  background:
+   linear-gradient(var(--matte-face),var(--matte-face)) padding-box,
+   linear-gradient(var(--matte-corner),var(--matte-corner)) top right/26px 5px no-repeat border-box,
+   linear-gradient(var(--matte-corner),var(--matte-corner)) top right/5px 26px no-repeat border-box,
+   linear-gradient(var(--matte-corner),var(--matte-corner)) bottom left/26px 5px no-repeat border-box,
+   linear-gradient(var(--matte-corner),var(--matte-corner)) bottom left/5px 26px no-repeat border-box,
+   var(--matte-rim) border-box!important;
+  box-shadow:0 2px 6px #080a0d38!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) :is(.rc529-shell,.rc548-inset,.premium-info,.premium-location,.showcase-discovery,.premium-equipment,.premium-item-button){
+  background:transparent!important;box-shadow:none!important;outline:0!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) :is(.rc529-shell,.rc548-inset,.premium-item-button){border-color:transparent!important}
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) :is(.card-destination-button,.premium-location .bloom-acquisition-link,.premium-location .premium-origin-chip){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) .rc5420-divider{background:var(--matte-rule)!important}
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) .premium-equipment{
+  border:0!important;border-top:1px solid var(--matte-rule)!important;border-radius:0!important;padding-top:6px!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) .premium-held-icon{
+  background:color-mix(in srgb,var(--matte-face) 85%,var(--matte-rim))!important;border:1px solid var(--matte-rule)!important;box-shadow:none!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) .premium-held-icon :is(.held-thumb,img){filter:none!important;box-shadow:none!important;background:transparent!important}
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) .premium-art{
+  border:1px solid var(--matte-rule)!important;box-shadow:none!important;outline:0!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid):is([data-layout="large"],[data-layout="cards"])>.creature:is([data-species="Eklue"],[data-species="Somniwing"],[data-species="Thornblade"]) :is(.card-destination-button,.premium-item-button):focus-visible{
+  outline:2px solid var(--green)!important;outline-offset:2px!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid)[data-layout="large"]>.creature[data-species="Eklue"] .premium-art img.creature-art[src*="eklue-prismana.webp"]{
+  transform:translate(0,6%) scale(1.17)!important;translate:none!important;scale:none!important;
+ }
+ #collection :is(#creatures,#otherFullCardGrid)[data-layout="cards"]>.creature[data-species="Eklue"] .premium-art img.creature-art[src*="eklue-prismana.webp"]{
+  transform:translate(0,4%) scale(1.11)!important;translate:none!important;scale:none!important;
+ }
+}

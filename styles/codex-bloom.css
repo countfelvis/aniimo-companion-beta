@@ -1,0 +1,142 @@
+#settings .settings-card:has(.batch-settings-action) .batch-settings-action{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:44px!important;grid-template-columns:none!important;white-space:normal!important;text-align:left!important;overflow-wrap:normal!important;word-break:normal!important;padding:12px!important}
+#settings .batch-settings-action>span:last-child{display:block!important;min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+#settings .batch-settings-action small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+#collection .batch-collection-action{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin:3px 0 10px;padding:3px 0 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+#collection .batch-collection-action .btn{padding:7px 10px;font-size:12px;min-height:40px;white-space:nowrap;background:transparent;border:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:9px;color:var(--muted)}#collection .batch-collection-action .btn:first-child{color:var(--yellow)}
+#collection .codex-card-bloom{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:12px;margin-top:6px}
+#collection .premium-location .bloom-acquisition-sublink{font-weight:700}
+#collection .premium-card.premium-compact .art-window>img.creature-art{object-fit:contain!important;clip-path:none!important}
+@layer portrait-preference{
+#collection .premium-card.premium-compact .art-window>img.creature-art{object-fit:contain!important;object-position:center!important;max-width:100%!important;max-height:100%!important;transform:none!important;scale:1!important;translate:none!important;padding:6% 4% 5%!important;clip-path:none!important}
+}
+#bloomAtlasDialog{box-sizing:border-box;width:min(740px,94vw);max-height:90dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px;font:15px system-ui}
+#bloomAtlasDialog::backdrop{background:#060b15c8;backdrop-filter:blur(3px)}
+#bloomAtlasDialog header{display:flex;align-items:center;justify-content:space-between;padding:0;margin:0 0 10px;gap:8px}#bloomAtlasDialog h2{margin:2px 0;font:700 24px Georgia,serif}
+#bloomAtlasDialog header .btn{min-width:44px;min-height:44px}
+#bloomAtlasDialog .bloom-atlas-world{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+#bloomAtlasDialog label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+#bloomAtlasDialog input{width:100%;font-size:16px;min-height:42px;padding:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}
+.bloom-atlas-plot{position:relative;aspect-ratio:1.25;border:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 24px,color-mix(in srgb,var(--line) 45%,transparent) 25px),repeating-linear-gradient(90deg,var(--panel2) 0 24px,var(--line) 25px);margin-top:10px;border-radius:12px;overflow:hidden}
+.bloom-atlas-pin{position:absolute;transform:translate(-50%,-50%);height:24px;width:24px;display:grid;place-items:center;border:1px solid var(--green);background:var(--panel);color:var(--green);border-radius:50%;padding:0;font-size:15px;cursor:pointer}
+.bloom-atlas-pin[aria-pressed=true]{z-index:3;outline:2px solid var(--yellow);color:var(--yellow)}
+.bloom-atlas-caption{font-size:11px;color:var(--muted);line-height:1.35;margin:6px 0}
+.bloom-atlas-detail{display:grid;gap:6px;padding:11px;background:var(--panel2);border-radius:10px}.bloom-atlas-detail p{margin:0;font-size:12px}.bloom-atlas-links{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.bloom-atlas-links .btn{min-height:40px;font-size:12px;color:var(--green)}
+.bloom-atlas-list{display:grid;gap:6px;margin-top:10px}.bloom-atlas-row{display:grid;text-align:left;gap:3px;min-height:44px}.bloom-atlas-row small{color:var(--muted);font-size:11px}.bloom-atlas-row[aria-pressed=true],.bloom-atlas-world button[aria-pressed=true]{border-color:var(--green)!important;color:var(--green)}
+.codex-bloom-links{display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}.codex-bloom-links .btn{min-height:44px;color:var(--green);text-align:left;white-space:normal}.codex-bloom-links small{color:var(--muted)}
+#settings #settingsAppearance .theme-choice{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:7px!important}
+#settings #settingsAppearance .theme-choice button{width:100%!important;min-width:0!important}
+#settings #settingsAppearance .theme-choice .sig-theme-preview{width:100%!important}
+@media(max-width:749px){.team-pick-dialog{max-height:calc(100dvh - 32px);margin:auto;padding:12px}.team-pick-dialog header{padding:0 0 6px!important}.team-picker-choice strong{font-size:14px}.team-picker-choice small{font-size:11px}.team-picker-results{max-height:45dvh;overflow:auto}}
+.bloom-atlas-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.bloom-atlas-progress strong{font-size:13px;color:var(--green)}#bloomAtlasDialog .bloom-atlas-progress label,#bloomAtlasDialog .bloom-hunt-filter{display:flex;align-items:center;gap:6px;font-size:12px}#bloomAtlasDialog input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--green);margin:0}.bloom-atlas-pin[data-discovered=true]{background:#25483f;color:#b3efda}.bloom-discovered{min-height:44px;color:var(--green)}.bloom-hunt-targets{margin-top:4px;border-top:1px solid var(--line);padding-top:8px}.bloom-hunt-targets summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--green);padding:6px 0}.bloom-hunt-list{display:grid;gap:5px;margin-top:6px}.bloom-hunt-row{display:grid;text-align:left;gap:2px;min-height:44px}.bloom-hunt-row small{font-size:11px;color:var(--muted)}
+.bloom-region-progress{font-size:12px;color:var(--muted);line-height:1.4;padding:7px 0;border-top:1px solid var(--line)}
+
+#settings #settingsAppearance .theme-choice button{display:grid;justify-items:stretch;gap:5px}#settings .codex-showcase-setting{font-size:13px;line-height:1.35;display:flex;align-items:center;gap:8px}#settings .codex-showcase-setting input{flex:none;accent-color:var(--green)}
+
+/* RC54.128: terrain atlas and compact collection controls. */
+.bloom-atlas-plot{aspect-ratio:1.2727;touch-action:none;background:#16435c;isolation:isolate}
+.bloom-atlas-plot[data-world=isles]{aspect-ratio:1}
+.bloom-map-scene{position:absolute;inset:0;transform-origin:center;will-change:transform}
+.bloom-map-scene>img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.bloom-map-scene.map-fallback{background:repeating-linear-gradient(0deg,transparent 0 24px,#ffffff20 25px),repeating-linear-gradient(90deg,#203241 0 24px,#ffffff20 25px)}
+.bloom-atlas-pin{width:25px;height:25px;box-shadow:0 1px 5px #0009;background:#142a36;color:#a5e0cc;border:1.5px solid #a5e0cc}
+.bloom-atlas-pin[data-discovered=true]{background:#256453;color:#fff}
+.bloom-progress-track{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:7px 0}
+.bloom-progress-track span{display:block;background:var(--green);height:100%;transition:width .2s}
+.bloom-map-controls{display:flex;gap:5px;align-items:center;margin-top:8px}
+.bloom-map-controls .btn{min-height:40px;padding:6px 9px;font-size:12px;flex:1}
+.bloom-map-controls [data-map-zoom]{flex:0 0 40px;font-size:18px}
+.bloom-map-info{color:var(--muted);font-size:12px}.bloom-map-info summary{cursor:pointer;padding:7px 0}.bloom-map-info .bloom-atlas-links{margin-top:7px}
+#collection .layout-toolbar .batch-collection-action{display:contents;border:0;margin:0;padding:0}
+#collection .layout-toolbar .batch-collection-action .btn{min-width:40px;width:40px;min-height:40px;display:grid;place-items:center;padding:0;font-size:19px;border-radius:10px}
+#collection .layout-toolbar .batch-collection-action .btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}
+@media(max-width:749px){#collection .layout-toolbar{flex-wrap:wrap!important;gap:5px!important}}
+@layer portrait-preference{
+ #collection article.creature.premium-card:is(.premium-compact,.premium-cards):is([data-species="Glameep"],[data-species="Glacy"],[data-species="Stellarys"]) .premium-art .art-window>img.creature-art{padding:15% 10% 13%!important;transform:none!important;object-fit:contain!important}
+ #collection article.creature.premium-card:is(.premium-compact,.premium-cards):is([data-species="Cornet"],[data-species="Pouchwisp"]) .premium-art .art-window>img.creature-art{padding:0!important;object-fit:contain!important;transform:scale(1.13)!important}
+}
+#collection .card-acquisition-hint{display:grid;gap:4px;padding:5px 2px;color:var(--muted);font-size:11px;line-height:1.35}
+#collection .card-acquisition-hint small{font-size:11px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:749px){
+ body #collection#collection.mobile-gallery-toolbar #compactGalleryToolbar .layout-toolbar{justify-content:flex-start!important;gap:5px!important;flex-wrap:wrap!important}
+ body #collection#collection.mobile-gallery-toolbar>.collection-explore-heading{display:flex!important;align-items:center!important;gap:8px!important;margin:7px 0!important}
+ body #collection#collection.mobile-gallery-toolbar .layout-toolbar .batch-collection-action .btn{width:36px;min-width:36px;min-height:36px}
+}
+.bloom-map-scene .bloom-atlas-pin{transform:translate(-50%,-50%) scale(var(--pin-scale,1))}
+.bloom-atlas-detail>a.btn{min-height:40px;display:grid;place-items:center;text-decoration:none;color:var(--green);font-size:13px}
+/* Map-first atlas: terrain is the primary surface, details are contextual. */
+#bloomAtlasDialog{width:min(1100px,96vw);max-height:94dvh;padding:12px;background:var(--panel);border-radius:18px}
+#bloomAtlasDialog header h2{color:var(--yellow)}
+#bloomAtlasDialog header small{color:var(--green);font-size:10px;letter-spacing:.11em;font-weight:700}
+.atlas-layout{display:grid;gap:12px;align-items:start}
+.atlas-map-shell{position:relative;min-width:0}.atlas-side{display:grid;gap:8px;min-width:0}
+#bloomAtlasDialog .bloom-atlas-plot{margin:0}
+#bloomAtlasDialog .bloom-map-controls{position:absolute;top:6px;right:6px;display:grid;grid-template-columns:38px;gap:5px;margin:0;z-index:4}
+#bloomAtlasDialog .bloom-map-controls .btn{background:#142c39ee;color:#e8f5ef;min-height:38px;padding:4px;font-size:11px;border:1px solid #839eaa;border-radius:8px}
+#bloomAtlasDialog .bloom-map-controls [data-map-zoom]{font-size:21px}
+#bloomAtlasDialog .bloom-atlas-caption{font-size:11px;margin:6px 0 0}
+#bloomAtlasDialog .bloom-atlas-detail{background:var(--panel2);padding:12px;border:1px solid var(--line);border-radius:13px}
+#bloomAtlasDialog .bloom-atlas-detail>strong{font:700 21px Georgia,serif;color:var(--yellow)}
+#bloomAtlasDialog .bloom-atlas-progress{margin:0}
+#bloomAtlasDialog .bloom-progress-track{margin:0}
+#bloomAtlasDialog .bloom-discovered{border-color:var(--green)}
+#bloomAtlasDialog .bloom-atlas-pin{width:23px;height:23px;font-size:13px}
+.atlas-directory{border-top:1px solid var(--line);padding-top:9px}.atlas-directory summary{font-weight:650;color:var(--green);cursor:pointer;padding:8px 0}.atlas-directory .bloom-atlas-list{max-height:290px;overflow:auto}
+@media(min-width:760px){.atlas-layout{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}}
+@media(max-width:759px){#bloomAtlasDialog{width:100vw;max-width:100vw;max-height:96dvh;margin:auto 0 0;border-radius:18px 18px 0 0;padding:12px 12px max(12px,env(safe-area-inset-bottom))}#bloomAtlasDialog .bloom-atlas-plot{aspect-ratio:1.2727}#bloomAtlasDialog .bloom-atlas-plot[data-world=isles]{aspect-ratio:1}}
+#bloomAtlasDialog .bloom-map-scene{background-size:100% 100%;background-repeat:no-repeat;background-position:center}
+#bloomAtlasDialog .bloom-map-scene>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;visibility:visible!important;opacity:1!important;z-index:0;transform:none!important}
+#bloomAtlasDialog .bloom-map-scene .bloom-atlas-pin{z-index:1}
+#bloomAtlasDialog .bloom-map-scene .bloom-atlas-pin[aria-pressed=true]{z-index:3}
+#bloomAtlasDialog .bloom-map-controls :is([data-map-fit],[data-map-center]){font-size:21px}
+
+/* Preserve explicit plot sizing without overriding map-first mobile layout. */
+#bloomAtlasDialog .bloom-atlas-plot{display:block;width:100%;height:auto;box-sizing:border-box;flex:none;min-width:0}
+#bloomAtlasDialog .bloom-map-scene{display:block;position:absolute;inset:0;width:auto;height:auto;will-change:auto}
+
+/* Map-first navigation, no player discovery bookkeeping. */
+#bloomAtlasDialog .bloom-atlas-pin{background:#142a36;color:#b3efda;border-color:#a5e0cc}
+#bloomAtlasDialog .bloom-atlas-pin[aria-pressed=true]{border-color:#e8ce91;color:#e8ce91;outline:2px solid #e8ce91}
+#bloomAtlasDialog .bloom-atlas-caption{font-size:12px;line-height:1.45}
+#bloomAtlasDialog .bloom-map-controls .btn{min-height:44px;min-width:44px}
+#bloomAtlasDialog .bloom-map-controls{grid-template-columns:44px}
+#pathfinderDialog .pf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Collectible edition Atlas: accessible search, unobstructed terrain, concise location sheet. */
+#bloomAtlasDialog#bloomAtlasDialog{padding:14px!important;border-radius:15px!important;box-sizing:border-box}
+#bloomAtlasDialog#bloomAtlasDialog header{padding:0 0 10px!important;gap:8px}
+#bloomAtlasDialog#bloomAtlasDialog header h2{font-size:26px!important;margin:2px 0!important;letter-spacing:-.025em}
+#bloomAtlasDialog#bloomAtlasDialog header button{width:44px;min-width:44px;min-height:44px;padding:0!important;border-radius:8px}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-search{display:grid;gap:4px;margin:8px 0 10px;font-size:11px;color:var(--muted);font-weight:650}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-search input{width:100%;min-height:44px;padding:10px 12px;font-size:16px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;box-sizing:border-box}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-map-shell{display:grid;gap:5px}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-map-controls{position:static!important;display:flex!important;gap:5px!important;justify-content:center;grid-template-columns:none;margin:0!important}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-map-controls .btn{flex:1;min-height:44px;background:var(--panel2);color:var(--text);border-color:var(--line);border-radius:8px}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-map-controls [data-map-zoom]{flex:1}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-caption{font-size:11px;line-height:1.4;margin:0}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-detail{padding:12px!important;gap:8px!important;border-radius:10px!important;background:var(--panel2)}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-detail>strong{font:700 21px/1.2 Georgia,serif}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-detail>a.btn{background:color-mix(in srgb,var(--green) 9%,var(--panel));border-color:var(--green);min-height:44px}
+#bloomAtlasDialog#bloomAtlasDialog .bloom-atlas-pin{width:23px;height:23px;border-radius:50%;font-size:13px}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-directory summary{min-height:44px;display:flex;align-items:center;gap:6px}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-directory summary::before{content:"▸"}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-directory[open] summary::before{content:"▾"}
+@media(max-width:759px){#bloomAtlasDialog#bloomAtlasDialog{border-radius:15px 15px 0 0!important;padding:12px 12px max(12px,env(safe-area-inset-bottom))!important}}
+
+ /* Shared live atlas; preserve the built-in directory as a source reference. */
+#bloomAtlasDialog :is(.live-atlas-panel,.atlas-layout,.atlas-search,iframe)[hidden]{display:none!important}
+#bloomAtlasDialog .live-atlas-options{display:flex;justify-content:flex-end;margin:0 0 5px}
+#bloomAtlasDialog .live-atlas-toggle{min-height:36px;font-size:12px;color:var(--muted)}
+#bloomAtlasDialog .live-atlas-routes{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:8px}
+#bloomAtlasDialog .live-atlas-routes label{display:grid;min-width:0;gap:4px;margin:0;color:var(--muted);font-size:11px}
+#bloomAtlasDialog .live-atlas-routes select{min-width:0;width:100%;min-height:40px;font-size:13px;padding:6px 8px}
+#bloomAtlasDialog .live-atlas-frame{position:relative;height:clamp(280px,61dvh,720px);overflow:hidden;isolation:isolate;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#bloomAtlasDialog .live-atlas-frame iframe{display:block;border:0;width:100%;height:100%}
+#bloomAtlasDialog .live-atlas-credit{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0;color:var(--muted);font-size:12px}
+#bloomAtlasDialog .live-atlas-options{justify-content:space-between;gap:6px}
+#bloomAtlasDialog .live-atlas-options .btn,#bloomAtlasDialog .live-atlas-credit a{min-height:44px}
+#bloomAtlasDialog .live-atlas-routes select{min-height:44px;font-size:16px}
+#bloomAtlasDialog .live-atlas-credit a{display:inline-flex;align-items:center}
+#bloomAtlasDialog .live-atlas-hunt{padding:10px 12px;margin-top:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+#bloomAtlasDialog .live-atlas-hunt p{margin:3px 0;font-size:13px;line-height:1.35}
+#bloomAtlasDialog .live-atlas-hunt small{font-size:11px;color:var(--muted)}
+#bloomAtlasDialog .live-atlas-panel:has(.live-atlas-hunt:not([hidden])) .live-atlas-frame{height:clamp(250px,49dvh,640px)}

@@ -1,0 +1,8 @@
+.fight-plan{margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);min-width:0}
+.fight-plan h3,.fight-plan p{margin:0 0 5px}
+.fight-plan p,.fight-plan small{font-size:12px;line-height:1.4}
+.fight-plan-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0}
+.fight-plan-steps li,.fight-plan-swap{display:grid;align-content:start;gap:4px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:9px}
+.fight-plan-steps li p,.fight-plan-swap p{margin:0}
+.fight-plan-swap{margin-bottom:8px}
+@media(max-width:620px){.fight-plan-steps{grid-template-columns:1fr}}
