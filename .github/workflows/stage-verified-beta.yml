@@ -1,0 +1,66 @@
+name: Stage verified Beta 0.9.42
+on:
+  push:
+    branches: [prepare-beta-0942]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: countfelvis/aniimo-companion
+          ref: 1dba767a196c8bd7d2fea20b61114c26ebd0a825
+          path: verified-dev
+          persist-credentials: false
+      - name: Verify exact candidate and recovery bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = 5fa1936c23ffc7703aadfa779c82c22d77b54b6d
+          test "$(git -C verified-dev rev-parse HEAD)" = 1dba767a196c8bd7d2fea20b61114c26ebd0a825
+          python verified-dev/scripts/prepare-season2-beta.py "$PWD" "$RUNNER_TEMP/candidate"
+          python verified-dev/release/prepare-beta-recovery.py "$RUNNER_TEMP/recovery"
+          python - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys
+          root=Path(sys.argv[1])
+          manifest=json.loads(Path('verified-dev/release/beta-0.9.42-release33.json').read_text())
+          for kind in ('candidate','recovery'):
+              d=root/kind
+              files=[(f.relative_to(d),f.read_bytes()) for f in sorted(d.rglob('*')) if f.is_file()]
+              path_digest=b''.join(hashlib.sha256(b).hexdigest().encode()+b'  '+kind.encode()+b'/'+str(f).encode()+b'\n' for f,b in files)
+              data=manifest[kind]
+              assert len(files)==data['files'] and sum(len(b) for _,b in files)==data['bytes']
+              assert hashlib.sha256(path_digest).hexdigest()==data['file_list_sha256'],kind
+              assert hashlib.sha256((d/'index.html').read_bytes()).hexdigest()==data['index_sha256']
+              assert hashlib.sha256((d/'sw.js').read_bytes()).hexdigest()==data['worker_sha256']
+              print(f'{kind}: exact verified bytes')
+          PY
+      - name: Stage release and emergency recovery without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 5fa1936c23ffc7703aadfa779c82c22d77b54b6d
+          db="$PWD/.git"
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/beta-release.index"
+          package="$RUNNER_TEMP/candidate"
+          cd "$package"
+          git --git-dir="$db" --work-tree="$package" read-tree --empty
+          git --git-dir="$db" --work-tree="$package" add --all -- .
+          normal_tree=$(git --git-dir="$db" --work-tree="$package" write-tree)
+          normal=$(git --git-dir="$db" commit-tree "$normal_tree" -p 5fa1936c23ffc7703aadfa779c82c22d77b54b6d -m "Release Aniimo Companion Beta 0.9.42")
+          cp "$RUNNER_TEMP/recovery/index.html" "$RUNNER_TEMP/recovery/sw.js" "$package/"
+          git --git-dir="$db" --work-tree="$package" add -- index.html sw.js
+          recovery_tree=$(git --git-dir="$db" --work-tree="$package" write-tree)
+          recovery=$(git --git-dir="$db" commit-tree "$recovery_tree" -p "$normal" -m "Read-only Beta 0.9.42 recovery")
+          echo "Candidate: $normal (tree $normal_tree)"
+          echo "Recovery: $recovery (tree $recovery_tree)"
+          git --git-dir="$db" push --atomic origin "$normal:refs/heads/beta-0.9.42-candidate" "$recovery:refs/heads/beta-0.9.42-recovery"
