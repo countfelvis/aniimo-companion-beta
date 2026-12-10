@@ -340,3 +340,19 @@ body.collection-filter-open::after{content:"";position:fixed;inset:0;background:
   #collection .premium-cards .premium-info:has(>.card-destination)>.premium-equipment{margin-top:0!important}
  }
 }
+
+/* A small first-look shelf; ordinary Collection ordering is not changed permanently. */
+#collection #season2FirstLook{grid-column:1/-1;margin:7px 0 12px;min-width:0;padding:9px;border:1px solid var(--line);background:var(--panel);border-radius:12px}
+#collection #season2FirstLook[hidden]{display:none!important}
+.first-look-header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.first-look-header h2{margin:0;color:var(--yellow);font:700 clamp(16px,4vw,22px) Georgia,serif}
+.first-look-header .btn{min-height:44px;padding:4px 8px;font-size:12px}
+.first-look-strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(85px,23vw,108px);gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:5px}
+.first-look-tile{display:grid;grid-template-rows:47px auto auto;align-content:start;gap:2px;min-width:0;padding:4px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;text-align:center;cursor:pointer;scroll-snap-align:start}
+.first-look-tile:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.first-look-tile strong,.first-look-tile small{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.first-look-tile small{color:var(--muted)}
+.first-look-art{display:grid;place-items:center;background:radial-gradient(ellipse,color-mix(in srgb,var(--green) 10%,transparent),transparent 70%)}
+.first-look-art img{width:100%;height:47px;object-fit:contain}
+.collection-portrait-pending{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--muted);font-size:10px;opacity:.68;text-align:center}
+.art-window:not(.portrait-pending)>.collection-portrait-pending{display:none}
