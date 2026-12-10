@@ -12,7 +12,7 @@
   return !routes.length||!routes.every(r=>['upcoming','ended'].includes(acquisitionLiveStatus(r)));
  };
  const rank=c=>Number(formFor(c.name).prismana)*2+Number(!!c.caught);
- let signature='',resize=null;
+ let signature='';
  window.aniimoFirstLook=function(q){
   const ids=new Set(),root=document.getElementById('season2FirstLook');
   if(!root)return ids;
@@ -42,10 +42,7 @@
    };
    strip.append(tile);
   }
-  const rail=el('div','first-look-rail');rail.append(strip);
-  const cue=()=>rail.classList.toggle('can-swipe',strip.scrollLeft+strip.clientWidth+3<strip.scrollWidth);
-  strip.addEventListener('scroll',cue,{passive:true});resize?.disconnect();resize=typeof ResizeObserver==='function'?new ResizeObserver(cue):null;resize?.observe(strip);
-  root.replaceChildren(header,rail);strip.scrollLeft=oldPos;cue();
+  root.replaceChildren(header,strip);strip.scrollLeft=oldPos;
   return ids;
  };
 })();
