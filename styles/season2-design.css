@@ -356,3 +356,24 @@ body.collection-filter-open::after{content:"";position:fixed;inset:0;background:
 .first-look-art img{width:100%;height:47px;object-fit:contain}
 .collection-portrait-pending{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--muted);font-size:10px;opacity:.68;text-align:center}
 .art-window:not(.portrait-pending)>.collection-portrait-pending{display:none}
+
+/* Three previews share one preference. Compact enough for the first Collection visit. */
+#collectionPortraitChoices{grid-column:1/-1;min-width:0;margin:6px 0}#collectionPortraitChoices[hidden]{display:none!important}
+.portrait-chooser{box-sizing:border-box;position:relative;min-width:0;margin:8px 0 5px;padding:7px 9px 6px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.portrait-chooser legend{padding:0 5px;color:var(--yellow);font:700 16px Georgia,serif}
+.portrait-chooser-later{position:absolute;right:6px;top:-21px;padding:1px 7px;min-height:38px;border:0;background:var(--panel);color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
+.portrait-chooser-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.portrait-chooser-options button{min-width:0;display:grid;gap:3px;text-align:center;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px;font-size:12px;line-height:1.18;cursor:pointer}
+.portrait-chooser-options button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.portrait-chooser-options button small,.portrait-chooser p{font-size:10px;color:var(--muted)}
+.portrait-chooser p{margin:5px 0 0}
+.portrait-chooser-sample{display:grid;place-items:center;height:39px;overflow:hidden;border-radius:5px;background:#22262e}
+.portrait-chooser-sample img{height:36px;max-width:100%;object-fit:contain}
+[data-portrait-preview=thematic] .portrait-chooser-sample{background:radial-gradient(ellipse at 48% 45%,#6197a3,#325267 49%,#202d4a)}
+[data-portrait-preview=focus] .portrait-chooser-sample{background:radial-gradient(ellipse at 48% 45%,#4b666f,#303f4c 47%,#202634)}
+[data-portrait-preview=focus] .portrait-chooser-sample img{filter:brightness(1.08) contrast(1.1) drop-shadow(0 1px 3px #081525)}
+.first-look-rail{position:relative;min-width:0}
+.first-look-rail.can-swipe::after{content:"";position:absolute;pointer-events:none;inset:0 0 5px auto;width:18px;background:linear-gradient(90deg,transparent,var(--panel))}
+#collection .first-look-header .btn{border-color:transparent;background:transparent;box-shadow:none;color:var(--muted)}
+.first-look-art{overflow:hidden}
+.first-look-tile:is([data-form=Eklue],[data-form=Frostwingel]) .first-look-art img{transform:scale(1.26)}
