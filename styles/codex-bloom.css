@@ -179,3 +179,10 @@
 #bloomAtlasDialog .atlas-focus-notes :is(summary,.atlas-focus-provider){min-height:44px;align-content:center}
 #bloomAtlasDialog .atlas-focus-notes .live-wild-coords:not([hidden]){width:100%}
 @media(max-width:370px){#bloomAtlasDialog .atlas-focus-portrait{width:47px;height:47px}}
+#bloomAtlasDialog .atlas-bloom-preview iframe{pointer-events:none}
+#bloomAtlasDialog .atlas-bloom-waypoint{position:absolute;z-index:1;left:50%;top:50%;display:grid;justify-items:center;gap:3px;transform:translate(-50%,-17px);pointer-events:none}
+#bloomAtlasDialog .atlas-bloom-waypoint span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#182f35;color:#c3f4e1;border:2px solid #c3f4e1;box-shadow:0 2px 8px #071a22;box-sizing:border-box;font-size:23px}
+#bloomAtlasDialog .atlas-bloom-waypoint small{padding:3px 7px;border-radius:6px;background:#172b35;color:#f3fff9;font-size:11px;font-weight:700;white-space:nowrap}
+#bloomAtlasDialog .atlas-bloom-zoom{position:absolute;z-index:2;right:8px;bottom:8px;display:flex;gap:4px}
+#bloomAtlasDialog .atlas-bloom-zoom button{width:44px;height:44px;border-radius:8px;background:#172b35;color:#f3fff9;border:1px solid #b1ccc9;font-size:22px;cursor:pointer}
+#bloomAtlasDialog .atlas-bloom-zoom button:disabled{opacity:.5;cursor:default}

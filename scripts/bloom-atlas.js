@@ -52,7 +52,7 @@
  const atlasLayers={travel:['Travel waypoints','bloom,bonfire'],wild:['Wild Aniimo','bloom,bonfire'],flow:['Prismana Flows','prismana_flow'],all:['All markers','']};
  const worldNames={plains:'Breezy Plains',isles:'Whisperwake Isles'};
  function liveAddress(world,area,layer,full=false,pin=null){
-  const url=new URL(full?liveFull:liveEmbed),center=pin?.center?[pin.center,'4.4']:liveAreas[world][area]||[Object.values(liveAreas[world])[0][0],'2'];
+  const url=new URL(full?liveFull:liveEmbed),center=pin?.center?[pin.center,pin.zoom||'4.4']:liveAreas[world][area]||[Object.values(liveAreas[world])[0][0],'2'];
   if(center){url.searchParams.set('center',center[0]);url.searchParams.set('zoom',center[1]);}
   if(full&&center?.[2])url.searchParams.set('region',center[2]);
   if(pin?.type||atlasLayers[layer]?.[1])url.searchParams.set('types',pin?.type||atlasLayers[layer][1]);
@@ -79,17 +79,17 @@
   q('.atlas-focus-browse').onclick=()=>{
    browsing=true;d.close();d.remove();open(world,route.region,{...context,focused:false,reference:false});
   };
-  const area=liveRegionFor(world,route.region),isWild=route.kind==='wild';
-  const selection=route.pin||((isWild&&route.layerType)?{type:route.layerType}:null);
-  const layer=isWild?'wild':'flow';
+  const area=liveRegionFor(world,route.region),isWild=route.kind==='wild',huntPoint=route.huntPoint;
+  const selection=route.pin||{type:isWild&&route.layerType||'__terrain_only__',...(route.areaCenter||huntPoint?{center:huntPoint?.center||route.areaCenter,zoom:huntPoint?'4.4':'3.35'}:{})};
+  const layer=isWild?'wild':'flow',hasArea=!!(area||route.areaCenter);
   q('#bloomAtlasTitle').textContent=route.title;
   q('.atlas-focus-type').textContent=isWild?'WILD ENCOUNTER':'PRISMANA HUNT';
   q('.atlas-focus-location').textContent=route.region+(normalize(route.region)!==normalize(worldNames[world])?' · '+worldNames[world]:'');
   q('.atlas-focus-precision').textContent=isWild
    ?route.pin?route.pin.count+' mapped '+(route.pin.count===1?'spot':'spots')
-     :route.layerType?(area?'Exact-form layer · points where mapped':'Exact-form layer · no verified area zoom')
-     :area?'Search area · no verified spawn pin':'Known habitat · no verified map pin or area zoom'
-   :area?'Prismana Flow layer · not a spawn pin':'Prismana Flow overview · no verified area zoom';
+     :route.layerType?(hasArea?'Exact-form layer · no confirmed pin in this area':'Exact-form layer · no verified area zoom')
+     :hasArea?'Search area · no verified spawn pin':'Known habitat · no verified map pin or area zoom'
+   :huntPoint?huntPoint.label+' · not a spawn pin':hasArea?'Hunt area · no verified Bloom pin':'Hunt overview · no verified area zoom';
   const c=data.creatures.find(x=>x.name===route.creature),src=c&&activePortraitFor(c);
   if(src){
    const holder=q('.atlas-focus-portrait'),img=document.createElement('img');
@@ -116,8 +116,26 @@
   sources.hidden=!sources.querySelector('a');
   const iframe=document.createElement('iframe');
   iframe.title=route.title+' · '+route.region+' interactive map by TH.GL';iframe.referrerPolicy='no-referrer';
-  iframe.src=liveAddress(world,area,layer,false,selection);
-  q('.live-atlas-frame').append(iframe);q('.atlas-focus-provider').href=liveAddress(world,area,layer,true,selection);
+  const frame=q('.live-atlas-frame');
+  frame.append(iframe);
+  if(huntPoint){
+   // The iframe has no single-marker filter. Keep this zoomable preview centered
+   // on the verified Bloom; its overlay never pretends to track a panned map.
+   frame.classList.add('atlas-bloom-preview');
+   iframe.tabIndex=-1;iframe.setAttribute('inert','');
+   const waypoint=document.createElement('div');waypoint.className='atlas-bloom-waypoint';
+   waypoint.innerHTML='<span aria-hidden="true">✦</span><small></small>';
+   waypoint.querySelector('small').textContent=huntPoint.label;frame.append(waypoint);
+   const buttons=document.createElement('div');buttons.className='atlas-bloom-zoom';buttons.setAttribute('aria-label','Bloom preview zoom');
+   const minus=document.createElement('button'),plus=document.createElement('button');minus.type=plus.type='button';minus.textContent='−';plus.textContent='+';
+   minus.setAttribute('aria-label','Zoom Bloom preview out');plus.setAttribute('aria-label','Zoom Bloom preview in');
+   buttons.append(minus,plus);frame.append(buttons);
+   const levels=['2.4','3.4','4.4','5.4'];let level=2;
+   const update=()=>{iframe.src=liveAddress(world,area,layer,false,{...selection,zoom:levels[level]});minus.disabled=level===0;plus.disabled=level===levels.length-1;};
+   minus.onclick=()=>{if(level>0){level--;update();}};plus.onclick=()=>{if(level<levels.length-1){level++;update();}};
+   update();
+  }else iframe.src=liveAddress(world,area,layer,false,selection);
+  q('.atlas-focus-provider').href=liveAddress(world,area,layer,true,isWild?selection:huntPoint?{center:huntPoint.center,type:huntPoint.type}:null);
   document.body.append(d);d.showModal();
  }
  function open(world='plains',region='',context={}){
