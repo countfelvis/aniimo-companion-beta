@@ -12,6 +12,8 @@
   return !routes.length||!routes.every(r=>['upcoming','ended'].includes(acquisitionLiveStatus(r)));
  };
  const rank=c=>Number(formFor(c.name).prismana)*2+Number(!!c.caught);
+ const colors={Fire:'#d97959',Water:'#5595ce',Ice:'#89cbec',Grass:'#65aa86',Lightning:'#c29fdc',Wind:'#73bfb0',Rock:'#c4a570',Light:'#eac995',Dark:'#a093db'};
+ const color=(type,fallback)=>Object.hasOwn(colors,type)?colors[type]:fallback;
  let signature='',resize=null;
  window.aniimoFirstLook=function(q){
   const ids=new Set(),root=document.getElementById('season2FirstLook');
@@ -27,11 +29,17 @@
   const clear=el('button','btn','Mark all seen');clear.type='button';clear.onclick=()=>{
    remember(ids);render();document.getElementById('search')?.focus({preventScroll:true});
   };
-  header.append(title,clear);
+  const heading=el('div','first-look-heading'), emblem=el('span','first-look-emblem','✦');
+  emblem.setAttribute('aria-hidden','true');
+  const count=el('span','first-look-count',String(list.length));count.setAttribute('aria-label',list.length+' unseen forms');
+  heading.append(emblem,title,count);header.append(heading,clear);
   const strip=el('div','first-look-strip');strip.setAttribute('aria-label','New Nova forms');
   for(const [i,c] of list.entries()){
    const tile=el('button','first-look-tile');tile.type='button';tile.dataset.form=c.name;
    const form=formFor(c.name),art=el('span','first-look-art'),src=artFor(c,'Basic');
+   const [primary,secondary]=form.elements||[];
+   const tint=color(primary,'#95a2da');
+   tile.style.setProperty('--discovery-tint',tint);tile.style.setProperty('--discovery-accent',color(secondary,tint));
    if(src&&!/^data:|^blob:/i.test(src)){
     const photo=el('img');photo.alt='';photo.loading=i<5?'eager':'lazy';photo.fetchPriority='low';photo.decoding='async';photo.onerror=()=>photo.remove();photo.src=src;art.append(photo);
    }
