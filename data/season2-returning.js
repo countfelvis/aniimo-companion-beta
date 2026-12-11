@@ -147,13 +147,18 @@
 (()=>{
  const catalog=globalThis.ANIIMO_CATALOG,abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
  const looks=['I','II','III','IV','V','VI','VII','VIII','IX','X','Dazzling','Shadow','Umbral'];
- const frames={"1038301":"YO_xQPvr","1040301":"EF_-MKzw","1042300":"ODtySIty","1042302":"MDv1QDz1","1042400":"EDwtNLyv","1042401":"DK5uDK5uKDK5v","1044301":"XF66QGv0","1044302":"aE64SIty","1044303":"RFu1RFu1","1046300":"DJ7vJN2rLJN2sMJO2r","1046301":"KK8vKO1s","1046302":"DD8yLN0tLMNzt","1051203":"DD05KF21HKF11IJF21JKF11KJF11","1054304":"KH1zKB1z","1059301":"LE4_QIwy","1059302":"ME4_QIvy","1062301":"cEw5WIry","1063301":"HK2nLQ0q","1063302":"IJ3oLQ0q","1064300":"DE44JH2z","1064301":"DF32IH3z","1065302":"WErzXKqw","1065303":"VEq0XKpw","1066300":"DJ2uKO1s","1066301":"EK3tIN3t","1066400":"JDw0OGx0","1066401":"JDu0OGx0","1067300":"ED12LH0z","1067301":"CE92CE92","1067400":"ID21LG00","1067401":"ID32JE22","1068300":"DQ8vKR1p","1068301":"DN8yKP1r","1068302":"JO8sNRyp","1068303":"DQ8vLS0o"};
- globalThis.aniimoAppearanceFrame=(name,look)=>{
+ const frames={"1038301":"BC5-QPvr","1040301":"EF_-MKzw","1042300":"ODtySIty","1042302":"MDv1QDz1","1042400":"EDwtNLyv","1042401":"DK5uDK5uKDK5v","1044301":"MP19QGv0","1044302":"MP09SIty","1044303":"RFu1RFu1","1046300":"DJ7vJN2rLJN2sMJO2r","1046301":"KK8vKO1s","1046302":"DD8yLN0tLMNzt","1051203":"DD05KF21HKF11IJF21JKF11KJF11","1054304":"KH1zKB1z","1059301":"LE4_QIwy","1059302":"ME4_QIvy","1062301":"cEw5WIry","1063301":"HK2nLQ0q","1063302":"IJ3oLQ0q","1064300":"DE44JH2z","1064301":"DF32IH3z","1065302":"WErzXKqw","1065303":"VEq0XKpw","1066300":"DJ2uKO1s","1066301":"EK3tIN3t","1066400":"JDw0OGx0","1066401":"JDu0OGx0","1067300":"ED12LH0z","1067301":"CE92CE92","1067400":"ID21LG00","1067401":"ID32JE22","1068300":"DQ8vKR1p","1068301":"DN8yKP1r","1068302":"JO8sNRyp","1068303":"DQ8vLS0o"};
+ globalThis.aniimoAppearanceBounds=(name,look)=>{
   const f=frames[catalog.companionForms[name]?.gameFormId];
-  if(!f||!catalog.artManifest[name]?.[look])return '';
+  if(!f||!catalog.artManifest[name]?.[look])return null;
   let b=f.slice(look==='Basic'?0:4,look==='Basic'?4:8);
   if(look!=='Basic'){const k=abc[looks.indexOf(look)];for(let i=8;i<f.length;i+=5)if(f[i]===k){b=f.slice(i+1,i+5);break;}}
-  const [left,top,right,bottom]=Array.from(b,v=>abc.indexOf(v)/63);
+  return Array.from(b,v=>abc.indexOf(v)/63);
+ };
+ globalThis.aniimoAppearanceFrame=(name,look)=>{
+  const box=globalThis.aniimoAppearanceBounds(name,look);
+  if(!box)return '';
+  const [left,top,right,bottom]=box;
   const z=Math.min(.80/(right-left),.75/(bottom-top));
   return `--look-x:${(50-z*(left+right)*50).toFixed(2)}%;--look-y:${(87-z*bottom*100).toFixed(2)}%;--look-scale:${z.toFixed(4)}`;
  };

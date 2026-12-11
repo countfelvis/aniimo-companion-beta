@@ -415,3 +415,16 @@ html[data-portrait-backgrounds=off] .first-look-art::before{display:none}
 .first-look-art .first-look-pending{padding:4px;color:var(--muted);font-size:10px;line-height:1.2}
 
 .appearance-select-photo .empty-art[hidden]{display:none!important}
+
+/* Fit the actual transparent silhouette, not the inconsistent image canvas. */
+.first-look-art::before{inset:auto 16% 7%;height:25%;transform:scaleY(.68)}
+.first-look-tile:is([data-form=Eklue],[data-form=Frostwingel]) .first-look-art img{transform:none}
+@supports (width:1cqw) {
+ .first-look-art[data-shelf-fit=measured]{container-type:size}
+ .first-look-art[data-shelf-fit=measured]>img{
+  position:absolute;left:50%;top:46%;max-width:none;max-height:none;
+  width:calc(min(86cqw,calc(78cqh * var(--shelf-fit-ratio))) * var(--shelf-fit-width));
+  height:calc(min(78cqh,calc(86cqw / var(--shelf-fit-ratio))) * var(--shelf-fit-height));
+  transform:translate(var(--shelf-fit-x),var(--shelf-fit-y))!important
+ }
+}
