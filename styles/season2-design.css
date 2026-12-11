@@ -388,14 +388,14 @@ body.collection-filter-open::after{content:"";position:fixed;inset:0;background:
 .first-look-count{font-size:10px;font-weight:750;color:var(--yellow);font-variant-numeric:tabular-nums;padding:2px 5px;border-radius:12px;border:1px solid color-mix(in srgb,var(--yellow) 33%,transparent)}
 #collection #season2FirstLook .first-look-header{margin-bottom:4px}
 #collection #season2FirstLook .first-look-header .btn{flex:none;padding-inline:5px}
-.first-look-strip{grid-auto-columns:clamp(76px,27vw,116px);gap:7px}
+.first-look-strip{grid-auto-columns:clamp(78px,calc(32vw - 16px),124px);gap:7px}
 .first-look-tile{
- grid-template-rows:63px auto auto;gap:3px;padding:3px 3px 5px;background:var(--panel2);
+ grid-template-rows:76px auto auto;gap:3px;padding:3px 3px 5px;background:var(--panel2);
  border-color:color-mix(in srgb,var(--discovery-tint) 48%,var(--line));
  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--discovery-accent) 24%,transparent)
 }
 .first-look-art{
- height:63px;position:relative;isolation:isolate;border-radius:6px;
+ height:76px;position:relative;isolation:isolate;border-radius:6px;
  background:radial-gradient(ellipse at 36% 44%,color-mix(in srgb,var(--discovery-tint) 64%,#1c283b),transparent 76%),
  linear-gradient(153deg,color-mix(in srgb,var(--discovery-accent) 39%,#171f2b),#191c2d 78%)
 }
@@ -403,10 +403,15 @@ body.collection-filter-open::after{content:"";position:fixed;inset:0;background:
  content:"";position:absolute;inset:9% 15% -21%;z-index:0;opacity:.33;border:1px solid var(--discovery-accent);
  border-radius:50%;transform:scaleY(.57) rotate(-14deg);pointer-events:none
 }
-.first-look-art img{position:relative;z-index:1;width:94%;height:62px;filter:drop-shadow(0 3px 3px #101123b0)}
+.first-look-art img{position:relative;z-index:1;width:94%;height:75px;filter:drop-shadow(0 3px 3px #101123b0)}
 .first-look-tile:is([data-form=Eklue],[data-form=Frostwingel]) .first-look-art img{transform:scale(1.12)}
 .first-look-tile strong{font-size:11.5px;line-height:1.18}
 .first-look-tile small{justify-self:center;max-width:100%;padding:1px 4px;font-size:9.5px;border-radius:7px;background:color-mix(in srgb,var(--discovery-tint) 13%,transparent)}
 html[data-portrait-backgrounds=off] .first-look-art{background:color-mix(in srgb,var(--discovery-tint) 11%,var(--panel2))}
 html[data-portrait-backgrounds=off] .first-look-art::before{display:none}
 @media(max-width:345px){.first-look-emblem{display:none}.first-look-heading{gap:4px}}
+
+.first-look-art.is-pending::before{display:none}
+.first-look-art .first-look-pending{padding:4px;color:var(--muted);font-size:10px;line-height:1.2}
+
+.appearance-select-photo .empty-art[hidden]{display:none!important}

@@ -36,13 +36,13 @@
   const strip=el('div','first-look-strip');strip.setAttribute('aria-label','New Nova forms');
   for(const [i,c] of list.entries()){
    const tile=el('button','first-look-tile');tile.type='button';tile.dataset.form=c.name;
-   const form=formFor(c.name),art=el('span','first-look-art'),src=artFor(c,'Basic');
+   const form=formFor(c.name),art=el('span','first-look-art'),look=c.caught?chosenAppearance(c):'Basic',src=activePortraitFor(c,look),pendingCopy=look==='Basic'?'Artwork pending':appearanceLabel(look)+' art pending';
    const [primary,secondary]=form.elements||[];
    const tint=color(primary,'#95a2da');
    tile.style.setProperty('--discovery-tint',tint);tile.style.setProperty('--discovery-accent',color(secondary,tint));
-   if(src&&!/^data:|^blob:/i.test(src)){
-    const photo=el('img');photo.alt='';photo.loading=i<5?'eager':'lazy';photo.fetchPriority='low';photo.decoding='async';photo.onerror=()=>photo.remove();photo.src=src;art.append(photo);
-   }
+   if(src){
+    const photo=el('img');photo.alt='';photo.loading=i<5?'eager':'lazy';photo.fetchPriority='low';photo.decoding='async';photo.onerror=()=>{photo.remove();art.classList.add('is-pending');art.append(el('span','first-look-pending',pendingCopy));};photo.src=src;art.append(photo);
+   }else{art.classList.add('is-pending');art.append(el('span','first-look-pending',pendingCopy))}
    tile.append(art,el('strong','',form.species),el('small','',form.label));
    tile.setAttribute('aria-label','View '+displayName(c));
    tile.onclick=()=>{
