@@ -115,7 +115,7 @@
   const trigger=routes[c.name]?.find(t=>clean(t.area)===clean(row.location)&&t.trigger===row.detail);
   const coords=row.source&&row.verification!=='unverified'?(trigger?.point||row.detail.match(/\(\s*(-?\d{1,5})\s*,\s*(-?\d{1,5})\s*\)/)?.slice(1).map(Number)):null;
   const condition=row.detail||exact[c.name]?.condition||'Spawn conditions aren’t documented.';
-  return {title:displayName(c),creature:c.name,region:row.location,kind,world,detail:condition,trigger:!!trigger,coordinates:coords||null,source:row.source,layerType:kind==='wild'?formLayers[c.name]||null:null,pin:kind==='wild'?window.aniimoWildPin(c.name,row.location):null};
+  return {title:displayName(c),creature:c.name,region:row.location,kind,method:row.kind,status:row.kind==='event-bloom'?acquisitionLiveStatus(row):null,world,detail:condition,trigger:!!trigger,coordinates:coords||null,source:row.source,layerType:kind==='wild'?formLayers[c.name]||null:null,pin:kind==='wild'?window.aniimoWildPin(c.name,row.location):null};
  };
  window.aniimoWildRoutes=world=>data.creatures.flatMap(c=>{
   const rows=acquisitionFor(c.name).map(r=>window.aniimoAtlasRoute(c,r)).filter(r=>r?.kind==='wild'&&r.world===world);
@@ -129,6 +129,7 @@
   return rows;
  });
  window.aniimoEncounterSteps=(detail,kind)=>{
+  if(detail==='Twine with Tempecho and use Rewind on the broken walkway to reach the northern ruins. Look there at night.')return ['Go at night','Twine with Tempecho','Rewind the broken walkway to reach the northern ruins'];
   if(detail==='Finish the Tempecho Journey and restore all three Vein Corals. Interact with a Vein Coral to start Area Rewind.')return ['Finish the Tempecho Journey','Restore all three Vein Corals','Interact with a Vein Coral to start Area Rewind'];
   if(kind==='permanent-bloom'&&detail==='Nurture the regional Bloom and trigger Prismana Flow; track the revealed Prismana spawn on the map.')return ['Nurture the regional Bloom','Trigger Prismana Flow','Track the revealed Prismana spawn on the map'];
   return [];

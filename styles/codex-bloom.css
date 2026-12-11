@@ -153,3 +153,29 @@
 #bloomAtlasDialog .live-wild-sources{margin-top:5px;font-size:12px;color:var(--muted)}
 #bloomAtlasDialog .live-wild-sources a{display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
 #bloomAtlasDialog .live-wild-coords{min-height:44px;margin-top:6px;padding:4px 6px!important}
+
+/* Card-opened Atlas: an encounter sheet, not a map settings screen. */
+#bloomAtlasDialog#bloomAtlasDialog.atlas-focused{width:min(680px,100vw)}
+#bloomAtlasDialog#bloomAtlasDialog.atlas-focused .atlas-focus-nav{padding:0!important;margin:0 0 8px}
+#bloomAtlasDialog#bloomAtlasDialog.atlas-focused .atlas-focus-nav .btn{width:auto;padding:5px 10px!important;font-size:13px}
+#bloomAtlasDialog .atlas-focus-browse{color:var(--green)}
+#bloomAtlasDialog .atlas-focus-identity{display:flex;gap:12px;align-items:center;min-width:0;padding:10px 12px;background:linear-gradient(115deg,color-mix(in srgb,var(--green) 9%,var(--panel2)),var(--panel2));border:1px solid var(--line);border-radius:12px}
+#bloomAtlasDialog .atlas-focus-type{display:block;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.13em}
+#bloomAtlasDialog#bloomAtlasDialog .atlas-focus-identity h2{margin:2px 0;color:var(--text);font-size:clamp(21px,5vw,30px);line-height:1.05;overflow-wrap:anywhere}
+#bloomAtlasDialog .atlas-focus-location{color:var(--muted);font-size:12px;line-height:1.4;margin-top:4px}
+#bloomAtlasDialog .atlas-focus-portrait{display:grid;place-items:center;width:58px;height:58px;flex:none;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--green) 23%,var(--panel)),var(--panel) 75%)}
+#bloomAtlasDialog .atlas-focus-portrait[hidden]{display:none}
+#bloomAtlasDialog .atlas-focus-portrait img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
+#bloomAtlasDialog .atlas-focus-route{padding:9px 2px 8px}
+#bloomAtlasDialog .atlas-focus-precision{color:var(--green);font-size:12px;font-weight:750}
+#bloomAtlasDialog .atlas-focus-conditions{font-size:13px;line-height:1.4;color:var(--text)}
+#bloomAtlasDialog .atlas-focus-conditions p{margin:3px 0 0}
+#bloomAtlasDialog .atlas-focus-conditions ol{display:flex;flex-wrap:wrap;gap:3px 12px;margin:4px 0 0;padding:0;list-style:none;counter-reset:focus-step}
+#bloomAtlasDialog .atlas-focus-conditions li{counter-increment:focus-step}
+#bloomAtlasDialog .atlas-focus-conditions li::before{content:counter(focus-step) " ";display:inline-grid;place-items:center;margin-right:5px;width:16px;height:16px;border-radius:50%;background:var(--panel2);color:var(--green);font-size:10px;font-weight:700}
+#bloomAtlasDialog.atlas-focused .live-atlas-frame{height:clamp(260px,47dvh,560px)}
+#bloomAtlasDialog .atlas-focus-notes{display:flex;justify-content:space-between;align-items:start;gap:0 12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+#bloomAtlasDialog .atlas-focus-notes .live-wild-sources{margin:0}
+#bloomAtlasDialog .atlas-focus-notes :is(summary,.atlas-focus-provider){min-height:44px;align-content:center}
+#bloomAtlasDialog .atlas-focus-notes .live-wild-coords:not([hidden]){width:100%}
+@media(max-width:370px){#bloomAtlasDialog .atlas-focus-portrait{width:47px;height:47px}}
