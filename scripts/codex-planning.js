@@ -37,12 +37,4 @@
  // Desktop collection rebuilds may replace the children after initialization.
  let attachQueued=false;
  new MutationObserver(()=>{if(attachQueued||(showcase.isConnected&&planner.isConnected&&control.isConnected))return;attachQueued=true;requestAnimationFrame(()=>{attachQueued=false;try{updateShowcase();updateFarming()}catch(e){console.warn('Codex panel reattachment failed',e)}})}).observe(document.body,{childList:true,subtree:true});
- // Add a separately sourced, verified form deep link without copying map assets.
- const wild=window.aniimoWildSpawnMarkup;
- window.aniimoWildSpawnMarkup=(c,rows)=>{
-  const markup=wild(c,rows);if(!markup)return markup;
-  const urls={'Jabster-rainfall':'https://aniimoguide.com/interactive-map/whisperwake?aniimo=jabster-rainfall','Luminelle-basic':'https://aniimoguide.com/interactive-map?aniimo=luminelle&region=tideblossom+coast'};
-  const url=urls[c.name];if(!url)return markup;
-  return markup.replace('</section>','<a class="btn codex-form-map" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open mapped form spawn zones ↗</a><small>Community map: zones may contain multiple potential spawn points.</small></section>');
- };
 })();

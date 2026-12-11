@@ -37,9 +37,9 @@
   for(const c of data.creatures.filter(c=>!isAlpha(c)&&!hiddenStarter(c))){
    for(const [i,r] of acquisitionFor(c.name).entries()){
     if(r.personal||!r.location||!['habitat','permanent-bloom','event-bloom'].includes(r.kind))continue;
-    const kind=r.kind==='habitat'?'wild':'hunt',status=acquisitionLiveStatus(r),world=worldOf(r.event||catalogFor(c)[1]||'',r.location);
+    const kind=r.kind==='habitat'?'wild':'hunt',status=acquisitionLiveStatus(r),native=window.aniimoAtlasRoute?.(c,r),world=native?.world||worldOf(r.event||catalogFor(c)[1]||'',r.location);
     const trigger=(window.aniimoWildTriggers?.(c.name)||[]).some(t=>normalize(t.area)===normalize(r.location)&&t.trigger===r.detail);
-    rows.push({id:'c:'+c.name+':'+i,kind,title:displayName(c),region:r.location,world,detail:r.detail,trigger,creature:c.name,done:!!c.caught,favorite:wish(c),weather:/\brain\b|rainfall|storm|snow|night/i.test(r.detail),status,source:r.source,action:()=>openAcquisition(c.name)});
+    rows.push({id:'c:'+c.name+':'+i,kind,title:displayName(c),region:r.location,world,detail:native?.detail||r.detail,trigger,creature:c.name,pin:native?.pin,coordinates:native?.coordinates,done:!!c.caught,favorite:wish(c),weather:/\brain\b|rainfall|storm|snow|night/i.test(r.detail),status,source:r.source,action:()=>openAcquisition(c.name)});
    }
   }
   for(const b of rows.filter(r=>r.kind==='bloom'))b.favorite=rows.some(r=>r.kind==='hunt'&&!r.done&&r.favorite&&r.world===b.world&&normalize(r.region).replace(/^the /,'')===normalize(b.region).replace(/^the /,''));
@@ -129,7 +129,7 @@
    const copy=node('p','',r.detail);
    const labels=node('div','pf-hunt-labels');
    const uncertain=/not confirmed|unverified|unknown/i.test(r.detail);
-   labels.append(node('span','',r.kind==='wild'?'Search area, not a pin':'Bloom area'));
+   labels.append(node('span','',r.kind==='wild'?(r.pin?'Mapped spawn points':'Search area, not a pin'):'Bloom area'));
    if(uncertain)labels.append(node('span','',r.trigger?'Trigger partly verified':'Details unverified'));
    const actions=node('div','pf-hunt-actions');
    const detail=button('Full acquisition',()=>closeThen(r.action));
@@ -140,8 +140,8 @@
    });
    b.setAttribute('aria-controls',key);b.setAttribute('aria-expanded','false');
    if(r.world==='plains'||r.world==='isles'){
-    const supported=window.aniimoAtlasHasArea?.(r.world,r.region);
-    const map=button(supported?'Show area on map':'Open world map',()=>terrain(r.world,map,r.region,r),'btn pf-primary');actions.append(map);
+    const supported=!!r.pin||window.aniimoAtlasHasArea?.(r.world,r.region);
+    const map=button(r.pin?'Show spawn points on map':supported?'Show area on map':'Open world map',()=>terrain(r.world,map,r.region,r),'btn pf-primary');actions.append(map);
     if(!supported)actions.append(node('small','pf-map-precision','No exact map jump for this area.'));
    }
    actions.append(detail);panel.append(labels,title,copy,actions);item.append(b,panel);return item;

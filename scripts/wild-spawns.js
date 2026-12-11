@@ -79,34 +79,56 @@
   ref[id]=[...direct,...retain];
  }
  window.aniimoWildTriggers=id=>routes[id]||[];
- window.aniimoWildSpawnMarkup=(c,rows)=>{
-  const habitats=rows.filter(r=>!r.personal&&(r.kind==='habitat'||(r.kind==='permanent-bloom'&&r.source&&/\(\s*-?\d+\s*,\s*-?\d+\s*\)/.test(r.detail))));if(!habitats.length&&!routes[c.name]?.length)return '';
-  const form=formFor(c.name),species=form?.species||c.name,record=exact[c.name],triggers=routes[c.name]||[];
-  // Only use a coordinate pair actually written in a sourced, non-personal habitat record.
-  const coordinateRow=habitats.find(r=>r.source&&r.verification!=='unverified'&&/\(\s*-?\d{1,5}\s*,\s*-?\d{1,5}\s*\)/.test(r.detail));
-  const pair=record?.point||triggers.find(t=>t.point)?.point||coordinateRow?.detail.match(/\(\s*(-?\d{1,5})\s*,\s*(-?\d{1,5})\s*\)/)?.slice(1).map(Number);
-  const conditionText=habitats.filter(r=>r.source&&r.verification!=='unverified').map(r=>r.detail).join(' ');
-  const conditions=[];
-  if(/rain/i.test(conditionText)&&!/rainfall form/i.test(conditionText))conditions.push('Rain');
-  if(/thunderstorm/i.test(conditionText))conditions.push('Thunderstorm');
-  else if(/(?:during a storm|storm;|storm ·)/i.test(conditionText))conditions.push('Storm');
-  if(/\bsnow\b|snowy/i.test(conditionText))conditions.push('Snow');
-  if(/nighttime|at night/i.test(conditionText))conditions.push('Night');
-  if(/one (?:at a time|per storm|spawn per Flow)|no respawn|single encounter/i.test(conditionText))conditions.push('Limited encounter');
-  if(/Prismana Flow/i.test(conditionText))conditions.push('Prismana Flow');
-  if(/consecutive .*?(?:catches|Skippy)|catch 15/i.test(conditionText))conditions.push('Capture streak');
-  if(/use Pound/i.test(conditionText))conditions.push('Pound required');
-  const chips=conditions.length?'<div class="codex-encounter-chips" aria-label="Recorded encounter conditions">'+conditions.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'';
-  const coordMarkup=pair?'<div class="codex-coordinates"><small>Community-reported game coordinates · not a guaranteed spawn</small><strong>'+pair.join(', ')+'</strong><button type="button" class="btn" data-copy-spawn="'+esc(pair.join(', '))+'">Copy coordinates</button></div>':'';
-  const links=habitats.map(r=>{
-   const region=r.event||catalogFor(c)[1],isles=/whisperwake/i.test(region||'');
-   const base='https://www.aniimoverse.com/map'+(isles?'/whisperwake-isles':'');
-   const params=new URLSearchParams({aniimo:slug(species),markers:'none'});
-   if(r.location&&!/unknown|unverified|multiple|varies|not recorded/i.test(r.location)&&!/[;,/]/.test(r.location))params.set('region',slug(r.location));
-   return '<a class="btn codex-map-link" target="_blank" rel="noopener noreferrer" href="'+esc(base+'?'+params)+'">Open interactive map · '+esc(r.location||region||species)+' ↗</a>';
-  }).join('');
-  const requirements=triggers.length?'<div class="codex-spawn-trigger"><strong>Spawn trigger</strong>'+triggers.map(t=>'<p><b>'+esc(t.area)+'</b> · '+esc(t.trigger)+' <a target="_blank" rel="noopener noreferrer" href="'+esc(t.src)+'">Source ↗</a></p>').join('')+'</div>':'';
-  return '<section class="codex-wild" aria-label="Wild spawn map"><div class="codex-wild-heading"><span>⌖</span><strong>Wild spawn map</strong></div>'+requirements+(record&&!triggers.length?'<p class="codex-condition">'+esc(record.condition)+'</p>':'')+chips+coordMarkup+links+(habitats.length?'<p class="hint">Map links filter by species and habitat, not verified spawn pins. Select the exact form in the source; in-game Aniilog → Habitats can track a form after you catch it.</p>':'')+(record?'<a href="'+source+'" target="_blank" rel="noopener noreferrer">Spawn condition source ↗</a>':'')+'</section>';
+ // Exact-form locator entries: provider type and first documented marker center.
+ // The iframe shows the matching marker type, not a guarantee of a live spawn.
+ const pins={
+  'Tempelody-coraldune':[['Sunset Shoals','aniimo_tempelody_coraldune_form','-2036.15,2625.38',4,'aniimo_tempelody']],
+  'Sugarslime-springwater':[['Frostbound Reaches','aniimo_sugarslime_springwater_form','-3662.12,1815.12',3,'aniimo_sugarslime']],
+  'Wavwal-basic':[['Icewind Coast','aniimo_wavwal','-3267.95,2308.25',17,'aniimo_wavwal']],
+  'Wavwal-tempest':[['Icewind Coast','aniimo_wavwal_tempest_form','-3077.89,2100.79',1,'aniimo_wavwal']],
+  'Stashix-basic':[['Tidehaze Isle','aniimo_stashix','-2392.44,3324.4',1,'aniimo_stashix'],['Sunset Shoals','aniimo_stashix','-1839.25,2675.53',1,'aniimo_stashix']],
+  'Stashix-nighttime':[['Sunset Shoals','aniimo_stashix_nighttime_form','-1912.07,2690.07',1,'aniimo_stashix']],
+  'Stashix-coraldune':[['Sunset Shoals','aniimo_stashix_coraldune_form','-2082.47,2615.65',8,'aniimo_stashix']],
+  'Gachapus-basic':[['Crescent Bay','aniimo_gachapus','-1381.9,2204.82',2,'aniimo_gachapus']],
+  'Dewple-waterfall':[['Cloudreach Falls','aniimo_dewple_waterfall_form','-2311.74,1069.59',1,'aniimo_dewple']]
+ };
+ const clean=v=>String(v||'').trim().toLowerCase().replace(/^the /,'');
+ window.aniimoWildPin=(id,area)=>{
+  const p=pins[id]?.find(x=>clean(x[0])===clean(area));if(!p)return null;
+  return {type:p[1],center:p[2],count:p[3],source:'https://aniimo.th.gl/db/aniimo/'+p[4]};
+ };
+ window.aniimoEncounterWorld=(c,row)=>{
+  const location=clean(row.location),region=clean(catalogFor(c)[1]),event=clean(row.event);
+  const isles=globalThis.ANIIMO_SEASONS?.seasons?.find(x=>x.id==='season-2')?.regions||[];
+  if(isles.some(r=>[r.name,...(r.aliases||[])].some(n=>clean(n)===location)))return 'isles';
+  if(/whisperwake|crescent bay|rosy mirelands|wildwater gorge|cloudreach falls/.test(location+' '+event+' '+region))return 'isles';
+  if(/breezy plains/.test(location+' '+event+' '+region))return 'plains';
+  return 'other';
+ };
+ window.aniimoAtlasRoute=(c,row)=>{
+  const kind=row.kind==='habitat'?'wild':['permanent-bloom','event-bloom'].includes(row.kind)?'hunt':null;
+  if(!kind||row.personal||!row.location)return null;
+  const world=window.aniimoEncounterWorld(c,row);if(world==='other')return null;
+  const trigger=routes[c.name]?.find(t=>clean(t.area)===clean(row.location)&&t.trigger===row.detail);
+  const coords=row.source&&row.verification!=='unverified'?(trigger?.point||row.detail.match(/\(\s*(-?\d{1,5})\s*,\s*(-?\d{1,5})\s*\)/)?.slice(1).map(Number)):null;
+  const condition=row.detail||exact[c.name]?.condition||'Spawn conditions aren’t documented.';
+  return {title:displayName(c),creature:c.name,region:row.location,kind,world,detail:condition,trigger:!!trigger,coordinates:coords||null,source:row.source,pin:kind==='wild'?window.aniimoWildPin(c.name,row.location):null};
+ };
+ window.aniimoWildRoutes=world=>data.creatures.filter(c=>!isAlpha(c)&&!hiddenStarter(c)).flatMap(c=>{
+  const rows=acquisitionFor(c.name).map(r=>window.aniimoAtlasRoute(c,r)).filter(r=>r?.kind==='wild'&&r.world===world);
+  // A provider record can add a named region when our catalog only has a broad habitat.
+  for(const [area] of pins[c.name]||[]){
+   if(rows.some(r=>clean(r.region)===clean(area)))continue;
+   const pin=window.aniimoWildPin(c.name,area);
+   const r=window.aniimoAtlasRoute(c,{kind:'habitat',location:area,detail:'Spawn conditions aren’t documented.',source:pin.source,verification:'community'});
+   if(r?.world===world)rows.push(r);
+  }
+  return rows;
+ });
+ window.aniimoEncounterSteps=(detail,kind)=>{
+  if(detail==='Finish the Tempecho Journey and restore all three Vein Corals. Interact with a Vein Coral to start Area Rewind.')return ['Finish the Tempecho Journey','Restore all three Vein Corals','Interact with a Vein Coral to start Area Rewind'];
+  if(kind==='permanent-bloom'&&detail==='Nurture the regional Bloom and trigger Prismana Flow; track the revealed Prismana spawn on the map.')return ['Nurture the regional Bloom','Trigger Prismana Flow','Track the revealed Prismana spawn on the map'];
+  return [];
  };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-spawn]');if(!b)return;const value=b.dataset.copySpawn;try{await navigator.clipboard.writeText(value);b.textContent='Copied ✓'}catch{b.textContent=value+' · copy manually'}});
 })();

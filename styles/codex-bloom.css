@@ -140,3 +140,16 @@
 #bloomAtlasDialog .live-atlas-hunt p{margin:3px 0;font-size:13px;line-height:1.35}
 #bloomAtlasDialog .live-atlas-hunt small{font-size:11px;color:var(--muted)}
 #bloomAtlasDialog .live-atlas-panel:has(.live-atlas-hunt:not([hidden])) .live-atlas-frame{height:clamp(250px,49dvh,640px)}
+
+/* Wild encounters are a native layer of the same Atlas. */
+#bloomAtlasDialog :is(.live-wild-browser,.live-wild-coords,.live-wild-sources,a)[hidden]{display:none!important}
+#bloomAtlasDialog .live-wild-browser{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 8px;background:var(--panel2)}
+#bloomAtlasDialog .live-wild-browser summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--green);font-weight:700;cursor:pointer}
+#bloomAtlasDialog .live-wild-browser label{display:grid;gap:4px;margin:0 0 4px}
+#bloomAtlasDialog .live-wild-browser input{min-height:44px;font-size:16px;width:100%;box-sizing:border-box}
+#bloomAtlasDialog .live-wild-results{display:grid;gap:3px;max-height:168px;overflow:auto;margin-bottom:5px}
+#bloomAtlasDialog .live-wild-row{display:grid;gap:2px;text-align:left;min-height:44px;padding:5px 8px}
+#bloomAtlasDialog .live-wild-row small,#bloomAtlasDialog .live-wild-count{color:var(--muted);font-size:11px}
+#bloomAtlasDialog .live-wild-sources{margin-top:5px;font-size:12px;color:var(--muted)}
+#bloomAtlasDialog .live-wild-sources a{display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
+#bloomAtlasDialog .live-wild-coords{min-height:44px;margin-top:6px;padding:4px 6px!important}

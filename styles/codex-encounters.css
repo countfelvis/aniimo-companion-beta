@@ -12,3 +12,27 @@ html[data-portrait-backgrounds="on"][data-portrait-focus="on"] #dialog :is(.appe
 .codex-spawn-trigger{padding:9px 11px;border-inline-start:2px solid var(--green);border-radius:4px;background:var(--panel2)}
 .codex-spawn-trigger>strong{font-size:12px;color:var(--green)}
 .codex-spawn-trigger p{margin:5px 0;font-size:12px;line-height:1.4}
+
+/* Make the route the lead, and keep sources available without repeating the map. */
+#dialog .guide611-compact{padding:10px 12px!important;display:grid;gap:7px;min-width:0}
+#dialog .guide611-route-head{display:flex;align-items:center;gap:9px;cursor:inherit;min-height:35px;margin:0}
+#dialog summary.guide611-route-head{min-height:44px;cursor:pointer;list-style:none}
+#dialog summary.guide611-route-head::-webkit-details-marker{display:none}
+#dialog summary.guide611-route-head::after{content:'›';font-size:20px;color:var(--green)}
+#dialog details[open]>summary.guide611-route-head::after{rotate:90deg}
+#dialog .guide611-route-title{display:grid;gap:2px;min-width:0;flex:1}
+#dialog .guide611-route-title strong{font-size:16px;line-height:1.2}
+#dialog .guide611-route-title small,#dialog .guide611-event{font-size:11px;color:var(--muted)}
+#dialog .guide611-compact-icon{display:inline-flex;color:var(--green);flex:none;width:18px}
+#dialog .guide611-compact-icon svg{width:18px;height:18px}
+#dialog .guide611-route-copy p,#dialog .guide611-route-copy ol{margin:0;font-size:13px;line-height:1.45}
+#dialog .guide611-route-copy ol{padding-inline-start:19px}
+#dialog .guide611-route-copy li+li{margin-top:3px}
+#dialog .guide611-route-copy.codex-spawn-trigger{padding:6px 0 6px 10px}
+#dialog .guide611-route-copy.codex-spawn-trigger>strong{display:block;margin-bottom:4px}
+#dialog .guide611-route-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#dialog .guide611-atlas{min-height:44px;font-weight:750;color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+#dialog .guide611-route-actions small{font-size:11px;color:var(--muted)}
+#dialog .guide611-source-details summary{min-height:34px;display:flex;align-items:center;cursor:pointer;font-size:11px;color:var(--muted)}
+#dialog .guide611-source-details summary::before{content:'›';margin-right:6px;color:var(--green)}
+#dialog .guide611-source-details .acq-provenance{margin:0;padding:5px 0;font-size:11px}
