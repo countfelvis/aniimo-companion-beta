@@ -52,7 +52,7 @@
  const atlasLayers={travel:['Travel waypoints','bloom,bonfire'],wild:['Wild Aniimo','bloom,bonfire'],flow:['Prismana Flows','prismana_flow'],all:['All markers','']};
  const worldNames={plains:'Breezy Plains',isles:'Whisperwake Isles'};
  function liveAddress(world,area,layer,full=false,pin=null){
-  const url=new URL(full?liveFull:liveEmbed),center=pin?[pin.center,'4.4']:liveAreas[world][area]||[Object.values(liveAreas[world])[0][0],'2'];
+  const url=new URL(full?liveFull:liveEmbed),center=pin?.center?[pin.center,'4.4']:liveAreas[world][area]||[Object.values(liveAreas[world])[0][0],'2'];
   if(center){url.searchParams.set('center',center[0]);url.searchParams.set('zoom',center[1]);}
   if(full&&center?.[2])url.searchParams.set('region',center[2]);
   if(pin?.type||atlasLayers[layer]?.[1])url.searchParams.set('types',pin?.type||atlasLayers[layer][1]);
@@ -85,7 +85,7 @@
   liveControls.innerHTML='<button type="button" class="btn live-atlas-toggle" aria-pressed="false">Bloom directory</button>';
   d.querySelector('.bloom-atlas-world').after(liveControls);
   const livePanel=document.createElement('section');livePanel.className='live-atlas-panel';livePanel.setAttribute('aria-label','Interactive terrain map');
-  livePanel.innerHTML='<div class="live-atlas-routes"><label>Jump to area<select aria-label="Jump to map area"></select></label><label>Markers<select aria-label="Map marker layer"></select></label></div><details class="live-wild-browser" hidden><summary>Browse wild Aniimo</summary><label>Search wild encounters<input type="search" placeholder="Aniimo, form or area"></label><small class="live-wild-count" role="status"></small><div class="live-wild-results"></div></details><div class="live-atlas-frame"></div><section class="live-atlas-hunt" aria-label="Selected encounter" hidden><strong></strong><p></p><small></small><button class="btn live-wild-coords" type="button" hidden></button><details class="live-wild-sources" hidden><summary>Sources</summary><a target="_blank" rel="noopener noreferrer">Encounter source ↗</a><a target="_blank" rel="noopener noreferrer">Map points source ↗</a></details></section><div class="live-atlas-credit"><a target="_blank" rel="noopener noreferrer">Map by TH.GL ↗</a></div>';
+  livePanel.innerHTML='<div class="live-atlas-routes"><label>Jump to area<select aria-label="Jump to map area"></select></label><label>Markers<select aria-label="Map marker layer"></select></label></div><details class="live-wild-browser" hidden><summary>Browse wild Aniimo</summary><label>Search wild encounters<input type="search" placeholder="Search both worlds"></label><small class="live-wild-count" role="status"></small><div class="live-wild-results"></div></details><div class="live-atlas-frame"></div><section class="live-atlas-hunt" aria-label="Selected encounter" hidden><strong></strong><p></p><small></small><button class="btn live-wild-coords" type="button" hidden></button><details class="live-wild-sources" hidden><summary>Sources</summary><a target="_blank" rel="noopener noreferrer">Encounter source ↗</a><a target="_blank" rel="noopener noreferrer">Map points source ↗</a></details></section><div class="live-atlas-credit"><a target="_blank" rel="noopener noreferrer">Map by TH.GL ↗</a></div>';
   searchLabel.before(livePanel);
   const livePicker=livePanel.querySelector('[aria-label="Jump to map area"]'),layerPicker=livePanel.querySelector('[aria-label="Map marker layer"]');
   const credit=livePanel.querySelector('.live-atlas-credit a'),liveToggle=liveControls.querySelector('button');
@@ -104,22 +104,32 @@
   find.onclick=()=>{
    legacy=false;layerByWorld[world]='wild';browser.open=true;refreshWorldMode();wildQuery.focus({preventScroll:true});
   };
+  let wildLimit=16;
   function renderWild(){
    if(browser.hidden||!browser.open)return;
    const q=normalize(wildQuery.value),area=areaByWorld[world],terms=q.split(/\s+/).filter(Boolean);
-   const rows=(window.aniimoWildRoutes?.(world)||[]).filter(r=>
+   const worlds=q?[world,world==='isles'?'plains':'isles']:[world];
+   const rows=worlds.flatMap(id=>window.aniimoWildRoutes?.(id)||[]).filter(r=>
     (q||!area||normalize(r.region)===normalize(area))&&terms.every(term=>normalize(r.title+' '+r.region).includes(term)));
-   wildResults.replaceChildren();wildCount.textContent=rows.length?rows.length+' encounters'+(rows.length>16?' · type to narrow the list':''):'No wild encounters match this search.';
-   for(const r of rows.slice(0,16)){
+   if(q)rows.sort((a,b)=>Number(!terms.every(t=>normalize(a.title).includes(t)))-Number(!terms.every(t=>normalize(b.title).includes(t))));
+   else rows.sort((a,b)=>a.title.localeCompare(b.title)||a.region.localeCompare(b.region));
+   wildResults.replaceChildren();wildCount.textContent=rows.length?rows.length+' '+(rows.length===1?'encounter':'encounters'):'No wild encounters match this search.';
+   for(const r of rows.slice(0,wildLimit)){
     const b=document.createElement('button');b.type='button';b.className='btn live-wild-row';
     const name=document.createElement('strong'),sub=document.createElement('small');name.textContent=r.title;
-    sub.textContent=r.region+' · '+(r.pin?'Mapped points':'Search area');b.append(name,sub);
-    b.onclick=()=>{routeByWorld[world]=r;areaByWorld[world]=liveRegionFor(world,r.region);browser.open=false;refreshWorldMode();box.scrollIntoView({block:'nearest'});};
+    sub.textContent=r.region+' · '+(r.pin?'Mapped points':r.layerType?'Exact form layer':'Search area')+(r.world!==world?' · '+worldNames[r.world]:'');
+    b.append(name,sub);
+    b.onclick=()=>{world=r.world;layerByWorld[world]='wild';routeByWorld[world]=r;areaByWorld[world]=liveRegionFor(world,r.region);browser.open=false;refreshWorldMode();box.scrollIntoView({block:'nearest'});};
     wildResults.append(b);
+   }
+   if(rows.length>wildLimit){
+    const more=document.createElement('button');more.type='button';more.className='btn';more.textContent='Show more encounters';
+    more.onclick=()=>{const top=wildResults.scrollTop;wildLimit+=16;renderWild();wildResults.scrollTop=top;};
+    wildResults.append(more);
    }
   }
   browser.addEventListener('toggle',renderWild);
-  wildQuery.addEventListener('input',renderWild);
+  wildQuery.addEventListener('input',()=>{wildLimit=16;renderWild();});
   function refreshWorldMode(){
    const showLive=!legacy;
    d.classList.toggle('atlas-live-mode',showLive);
@@ -127,18 +137,19 @@
    liveToggle.textContent=legacy?'Interactive map':'Bloom directory';
    liveToggle.setAttribute('aria-pressed',String(legacy));
    for(const tab of d.querySelectorAll('[data-bloom-world]'))tab.setAttribute('aria-pressed',String(tab.dataset.bloomWorld===world));
-   if(pickerWorld!==world){livePicker.replaceChildren(new Option('Whole world',''),...Object.keys(liveAreas[world]).map(r=>new Option(r,r)));pickerWorld=world;wildQuery.value='';}
+   if(pickerWorld!==world){livePicker.replaceChildren(new Option('Whole world',''),...Object.keys(liveAreas[world]).map(r=>new Option(r,r)));pickerWorld=world;wildQuery.value='';wildLimit=16;}
    const area=areaByWorld[world],layer=layerByWorld[world],route=routeByWorld[world];
    livePicker.value=area;layerPicker.value=layer;
    browser.hidden=!showLive||layer!=='wild';
    brief.hidden=!(route&&((route.kind==='wild'&&layer==='wild')||(route.kind==='hunt'&&layer==='flow'))&&liveRegionFor(world,route.region)===area);
    const pin=brief.hidden?null:route.pin;
-   const address=liveAddress(world,area,layer,false,pin);
-   credit.href=liveAddress(world,area,layer,true,pin);
+   const selection=pin||(!brief.hidden&&route.layerType?{type:route.layerType}:null);
+   const address=liveAddress(world,area,layer,false,selection);
+   credit.href=liveAddress(world,area,layer,true,selection);
    if(!brief.hidden){
     brief.querySelector('strong').textContent=route.title+' · '+route.region;
     brief.querySelector('p').textContent=route.detail;
-    brief.querySelector('small').textContent=route.kind==='wild'?(pin?pin.count+' mapped '+(pin.count===1?'point':'points')+' in this area. Spawn conditions still apply.':area?'Search area, not an exact spawn pin.':'World view only. No exact jump for this search area.'):'Bloom waypoints are not spawn pins.';
+    brief.querySelector('small').textContent=route.kind==='wild'?(pin?pin.count+' mapped '+(pin.count===1?'point':'points')+' in this area. Spawn conditions still apply.':route.layerType?(area?'Exact-form map layer. Points appear where mapped.':'World view · exact-form map layer. No verified area jump.'):area?'Search area, not an exact spawn pin.':'World view only. No exact jump for this search area.'):'Bloom waypoints are not spawn pins.';
     const coords=brief.querySelector('.live-wild-coords');coords.hidden=!route.coordinates;coords.textContent=route.coordinates?'Copy reported game coordinates · '+route.coordinates.join(', '):'';coords.dataset.copySpawn=route.coordinates?.join(', ')||'';
     const sources=brief.querySelector('.live-wild-sources'),links=sources.querySelectorAll('a');
     [(route.source||''),(pin?.source||'')].forEach((value,i)=>{links[i].hidden=!/^https:\/\//.test(value);if(!links[i].hidden)links[i].href=value;else links[i].removeAttribute('href');});
@@ -157,7 +168,7 @@
     for(const [id,frame] of Object.entries(frames))frame.hidden=id!==world;
    }
   }
-  livePicker.onchange=()=>{areaByWorld[world]=livePicker.value;routeByWorld[world]=null;if(layerByWorld[world]==='wild')browser.open=true;refreshWorldMode();};
+  livePicker.onchange=()=>{areaByWorld[world]=livePicker.value;routeByWorld[world]=null;wildQuery.value='';wildLimit=16;if(layerByWorld[world]==='wild')browser.open=true;refreshWorldMode();};
   layerPicker.onchange=()=>{layerByWorld[world]=layerPicker.value;if(layerPicker.value==='wild'&&!routeByWorld[world])browser.open=true;refreshWorldMode();};
   liveToggle.onclick=()=>{legacy=!legacy;sync();};
   const q=s=>d.querySelector(s),input=q('input[type=search]'),plot=q('.bloom-atlas-plot'),detail=q('.bloom-atlas-detail'),list=q('.bloom-atlas-list');let selected=null;const scene=q('.bloom-map-scene');let scale=1,dx=0,dy=0;const pointers=new Map();let moved=false;

@@ -1617,7 +1617,7 @@ function acquisitionSourceMarkup(r,index,c,compact){
  const pathRef=link?`<details class="guide611-source-details"><summary>Source</summary><div class="acq-provenance"><small>${acquisitionSafe(provenance)}</small>${link}</div></details>`:'';
  const body=`<div class="guide611-route-copy${route?.trigger?' codex-spawn-trigger':''}">${route?.trigger?'<strong>Spawn trigger</strong>':''}${steps.length?`<ol>${steps.map(x=>`<li>${acquisitionSafe(x)}</li>`).join('')}</ol>`:`<p>${acquisitionSafe(detail)}</p>`}</div>${acquisitionWindowMarkup(r)}`;
  if(!route&&compact)return `<details ${attrs}><summary class="guide611-route-head">${header}</summary>${body}${pathRef}</details>`;
- const precision=route?.kind==='wild'?(route.pin?'Mapped spawn points':'Search area'):'';
+ const precision=route?.kind==='wild'?(route.pin?'Mapped spawn points':route.layerType?'Exact form layer':'Search area'):'';
  return `<section ${attrs}><div class="guide611-route-head">${header}</div>${r.event&&(!route||r.kind==='event-bloom')?`<small class="guide611-event">${acquisitionSafe(r.event)}</small>`:''}${body}${route?`<div class="guide611-route-actions"><button type="button" class="btn guide611-atlas" data-acq-map="${index}">Show in World Atlas</button>${precision?`<small>${precision}</small>`:''}</div>`:''}${pathRef}</section>`;
 }
 window.openAcquisition=name=>{
