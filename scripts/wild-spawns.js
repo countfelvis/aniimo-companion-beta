@@ -79,59 +79,34 @@
   ref[id]=[...direct,...retain];
  }
  window.aniimoWildTriggers=id=>routes[id]||[];
- // Exact-form locator entries: provider type and first documented marker center.
- // The iframe shows the matching marker type, not a guarantee of a live spawn.
- const pins={
-  'Tempelody-coraldune':[['Sunset Shoals','aniimo_tempelody_coraldune_form','-2036.15,2625.38',4,'aniimo_tempelody']],
-  'Sugarslime-springwater':[['Frostbound Reaches','aniimo_sugarslime_springwater_form','-3662.12,1815.12',3,'aniimo_sugarslime']],
-  'Wavwal-basic':[['Icewind Coast','aniimo_wavwal','-3267.95,2308.25',17,'aniimo_wavwal']],
-  'Wavwal-tempest':[['Icewind Coast','aniimo_wavwal_tempest_form','-3077.89,2100.79',1,'aniimo_wavwal']],
-  'Stashix-basic':[['Tidehaze Isle','aniimo_stashix','-2392.44,3324.4',1,'aniimo_stashix'],['Sunset Shoals','aniimo_stashix','-1839.25,2675.53',1,'aniimo_stashix']],
-  'Stashix-nighttime':[['Sunset Shoals','aniimo_stashix_nighttime_form','-1912.07,2690.07',1,'aniimo_stashix']],
-  'Stashix-coraldune':[['Sunset Shoals','aniimo_stashix_coraldune_form','-2082.47,2615.65',8,'aniimo_stashix']],
-  'Gachapus-basic':[['Crescent Bay','aniimo_gachapus','-1381.9,2204.82',2,'aniimo_gachapus']],
-  'Dewple-waterfall':[['Cloudreach Falls','aniimo_dewple_waterfall_form','-2311.74,1069.59',1,'aniimo_dewple']]
- };
- // Matched to TH.GL's public type labels and Aniimo catalog (see release/build-atlas-wild-types.py).
- const formLayers={"Bailite-basic":"aniimo_bailite","Blazen-basic":"aniimo_blazen","Bouldus-basic":"aniimo_bouldus","Buffby-basic":"aniimo_buffby","Buffby-springwater":"aniimo_buffby_springwater_form","Coraliz-basic":"aniimo_coraliz","Coraliz-grotto":"aniimo_coraliz_grotto_form","Coraliz-rainfall":"aniimo_coraliz_rainstorm_form","Cornet-basic":"aniimo_cornet","Cornet-beach":"aniimo_cornet_beach_form","Cornet-highland":"aniimo_cornet_highland_form","Crocobask-basic":"aniimo_crocobask","Dewple-basic":"aniimo_dewple","Dewple-coastal":"aniimo_dewple_coastal_form","Dewple-snowfield":"aniimo_dewple_snowfield_form","Dewple-waterfall":"aniimo_dewple_waterfall_form","Dreaple-basic":"aniimo_dreaple","Eklue-basic":"aniimo_eklue","Eklue-snowfield":"aniimo_eklue_snowfield_form","Ekrim-basic":"aniimo_ekrim","Erlath-basic":"aniimo_erlath","Fenmane-basic":"aniimo_fenmane","Flamerion-basic":"aniimo_flamerion","Flamerion-forest":"aniimo_flamerion_forest_form","Flamerion-highland":"aniimo_flamerion_highland_form","Fragrancier-basic":"aniimo_fragrancier","Gachapus-basic":"aniimo_gachapus","Gachapus-coastal":"aniimo_gachapus_coastal_form","Geoclaw-basic":"aniimo_geoclaw","Glacy-basic":"aniimo_glacy","Glacy-sea-of-flowers":"aniimo_glacy_sea_of_flowers_form","Glacy-snowfield":"aniimo_glacy_snowfield_form","Glameep-basic":"aniimo_glameep","Glameep-tempest":"aniimo_glameep_tempest_form","Glynsera-basic":"aniimo_glynsera","Glynsera-nighttime":"aniimo_glynsera_nighttime_form","Gracewing-basic":"aniimo_gracewing","Gracewing-nighttime":"aniimo_gracewing_nighttime_form","Gracewing-sea-of-flowers":"aniimo_gracewing_sea_of_flowers_form","Gracewing-timberline":"aniimo_gracewing_mountain_woods_form","Grizbo-basic":"aniimo_grizbo","Helgon-basic":"aniimo_helgon","Helgon-mountain":"aniimo_helgon_mountain_form","Hexxin-basic":"aniimo_hexxin","Hexxin-mountain":"aniimo_hexxin_mountain_form","Ignitis-basic":"aniimo_ignitis","Ignitis-forest":"aniimo_ignitis_forest_form","Ignitis-highland":"aniimo_ignitis_highland_form","Iris-basic":"aniimo_iris","Iris-forest":"aniimo_iris_forest_form","Iris-grassland":"aniimo_iris_grassland_form","Iris-highland":"aniimo_iris_highland_form","Iris-plateau":"aniimo_iris_plateau_form","Iris-timberline":"aniimo_iris_mountain_woods_form","Irisal-basic":"aniimo_irisal","Irisal-forest":"aniimo_irisal_forest_form","Irisal-grassland":"aniimo_irisal_grassland_form","Irisal-highland":"aniimo_irisal_highland_form","Irisal-plateau":"aniimo_irisal_plateau_form","Irisal-timberline":"aniimo_irisal_mountain_woods_form","Jabster-basic":"aniimo_jabster","Jabster-rainfall":"aniimo_jabster_rainstorm_form","Jabster-reefspire":"aniimo_jabster_reefspire_form","Jargoyle-basic":"aniimo_jargoyle","Jargoyle-snowfield":"aniimo_jargoyle_snowfield_form","Jeburst-basic":"aniimo_jeburst","Jeburst-tempest":"aniimo_jeburst_tempest_form","Leafy-basic":"aniimo_leafy","Luminelle-basic":"aniimo_luminelle","Luminelle-rainfall":"aniimo_luminelle_rainstorm_form","Magmarex-basic":"aniimo_magmarex","Malevsera-basic":"aniimo_malevsera","Malevsera-seacliff":"aniimo_malevsera_seacliff_form","Melloblum-basic":"aniimo_melloblum","Mesmerowl-basic":"aniimo_mesmerowl","Minespine-basic":"aniimo_minespine","Panpanta-basic":"aniimo_panpanta","Pawney-basic":"aniimo_pawney","Pawney-timberline":"aniimo_pawney_mountain_woods_form","Piopiota-basic":"aniimo_piopiota","Piopiota-nighttime":"aniimo_piopiota_nighttime_form","Pomawk-basic":"aniimo_pomawk","Pomawk-snowfield":"aniimo_pomawk_snowfield_form","Pouchwisp-basic":"aniimo_pouchwisp","Pouchwisp-coraldune":"aniimo_pouchwisp_coraldune_form","Pouchwisp-snowfield":"aniimo_pouchwisp_snowfield_form","Rookey-basic":"aniimo_rookey","Rookey-snowfield":"aniimo_rookey_snowfield_form","Rookey-timberline":"aniimo_rookey_mountain_woods_form","Royalby-basic":"aniimo_royalby","Scorchhowl-basic":"aniimo_scorchhowl","Scorchhowl-thunderstorm":"aniimo_scorchhowl_thunderstorm_form","Scrubbit-basic":"aniimo_scrubbit","Scrubbit-rainfall":"aniimo_scrubbit_rainstorm_form","Sherro-basic":"aniimo_sherro","Sherro-thunderstorm":"aniimo_sherro_thunderstorm_form","Shrubclaw-basic":"aniimo_shrubclaw","Shrubclaw-bay":"aniimo_shrubclaw_bay_form","Shrubclaw-beach":"aniimo_shrubclaw_beach_form","Shrubclaw-mudflat":"aniimo_shrubclaw_mudflat_form","Squashel-basic":"aniimo_squashel","Squashel-coastal":"aniimo_squashel_coastal_form","Stashix-basic":"aniimo_stashix","Stashix-coraldune":"aniimo_stashix_coraldune_form","Stashix-nighttime":"aniimo_stashix_nighttime_form","Stellarys-basic":"aniimo_stellarys","Stellarys-rainfall":"aniimo_stellarys_rainstorm_form","Streap-basic":"aniimo_streap","Stromp-basic":"aniimo_stromp","Sugarslime-basic":"aniimo_sugarslime","Sugarslime-mountain":"aniimo_sugarslime_mountain_form","Sugarslime-springwater":"aniimo_sugarslime_springwater_form","Sugartini-basic":"aniimo_sugartini","Tempelody-coraldune":"aniimo_tempelody_coraldune_form","Thornblade-basic":"aniimo_thornblade","Thornblade-thunderstorm":"aniimo_thornblade_thunderstorm_form","Thornblade-towerwood":"aniimo_thornblade_towerwood_form","Tromber-basic":"aniimo_tromber","Tromber-beach":"aniimo_tromber_beach_form","Tromber-highland":"aniimo_tromber_highland_form","Tubster-basic":"aniimo_tubster","Tubster-beach":"aniimo_tubster_beach_form","Tubster-highland":"aniimo_tubster_highland_form","Tuckin-basic":"aniimo_tuckin","Tuckin-mountain":"aniimo_tuckin_mountain_form","Turbo-basic":"aniimo_turbo","Turbo-plateau":"aniimo_turbo_plateau_form","Turbo-rainfall":"aniimo_turbo_rainstorm_form","Waleetle-basic":"aniimo_waleetle","Waleetle-snowfield":"aniimo_waleetle_snowfield_form","Wavwal-basic":"aniimo_wavwal","Wavwal-tempest":"aniimo_wavwal_tempest_form","Whirlbite-basic":"aniimo_whirlbite"};
- const clean=v=>String(v||'').trim().toLowerCase().replace(/^the /,'');
- window.aniimoWildPin=(id,area)=>{
-  const p=pins[id]?.find(x=>clean(x[0])===clean(area));if(!p)return null;
-  return {type:p[1],center:p[2],count:p[3],source:'https://aniimo.th.gl/db/aniimo/'+p[4]};
- };
- window.aniimoEncounterWorld=(c,row)=>{
-  const location=clean(row.location),region=clean(catalogFor(c)[1]),event=clean(row.event);
-  const isles=globalThis.ANIIMO_SEASONS?.seasons?.find(x=>x.id==='season-2')?.regions||[];
-  if(isles.some(r=>[r.name,...(r.aliases||[])].some(n=>clean(n)===location)))return 'isles';
-  if(/whisperwake|crescent bay|rosy mirelands|wildwater gorge|cloudreach falls/.test(location+' '+event+' '+region))return 'isles';
-  if(/breezy plains/.test(location+' '+event+' '+region))return 'plains';
-  for(const world of ['isles','plains'])if(window.bloomAtlasEntries?.[world]?.some(p=>clean(p.region)===location||clean(p.name)===location))return world;
-  return 'other';
- };
- window.aniimoAtlasRoute=(c,row)=>{
-  const kind=row.kind==='habitat'?'wild':['permanent-bloom','event-bloom'].includes(row.kind)?'hunt':null;
-  if(!kind||row.personal||!row.location)return null;
-  const world=window.aniimoEncounterWorld(c,row);if(world==='other')return null;
-  const trigger=routes[c.name]?.find(t=>clean(t.area)===clean(row.location)&&t.trigger===row.detail);
-  const coords=row.source&&row.verification!=='unverified'?(trigger?.point||row.detail.match(/\(\s*(-?\d{1,5})\s*,\s*(-?\d{1,5})\s*\)/)?.slice(1).map(Number)):null;
-  const condition=row.detail||exact[c.name]?.condition||'Spawn conditions aren’t documented.';
-  return {title:displayName(c),creature:c.name,region:row.location,kind,world,detail:condition,trigger:!!trigger,coordinates:coords||null,source:row.source,layerType:kind==='wild'?formLayers[c.name]||null:null,pin:kind==='wild'?window.aniimoWildPin(c.name,row.location):null};
- };
- window.aniimoWildRoutes=world=>data.creatures.flatMap(c=>{
-  const rows=acquisitionFor(c.name).map(r=>window.aniimoAtlasRoute(c,r)).filter(r=>r?.kind==='wild'&&r.world===world);
-  // A provider record can add a named region when our catalog only has a broad habitat.
-  for(const [area] of pins[c.name]||[]){
-   if(rows.some(r=>clean(r.region)===clean(area)))continue;
-   const pin=window.aniimoWildPin(c.name,area);
-   const r=window.aniimoAtlasRoute(c,{kind:'habitat',location:area,detail:'Spawn conditions aren’t documented.',source:pin.source,verification:'community'});
-   if(r?.world===world)rows.push(r);
-  }
-  return rows;
- });
- window.aniimoEncounterSteps=(detail,kind)=>{
-  if(detail==='Finish the Tempecho Journey and restore all three Vein Corals. Interact with a Vein Coral to start Area Rewind.')return ['Finish the Tempecho Journey','Restore all three Vein Corals','Interact with a Vein Coral to start Area Rewind'];
-  if(kind==='permanent-bloom'&&detail==='Nurture the regional Bloom and trigger Prismana Flow; track the revealed Prismana spawn on the map.')return ['Nurture the regional Bloom','Trigger Prismana Flow','Track the revealed Prismana spawn on the map'];
-  return [];
+ window.aniimoWildSpawnMarkup=(c,rows)=>{
+  const habitats=rows.filter(r=>!r.personal&&(r.kind==='habitat'||(r.kind==='permanent-bloom'&&r.source&&/\(\s*-?\d+\s*,\s*-?\d+\s*\)/.test(r.detail))));if(!habitats.length&&!routes[c.name]?.length)return '';
+  const form=formFor(c.name),species=form?.species||c.name,record=exact[c.name],triggers=routes[c.name]||[];
+  // Only use a coordinate pair actually written in a sourced, non-personal habitat record.
+  const coordinateRow=habitats.find(r=>r.source&&r.verification!=='unverified'&&/\(\s*-?\d{1,5}\s*,\s*-?\d{1,5}\s*\)/.test(r.detail));
+  const pair=record?.point||triggers.find(t=>t.point)?.point||coordinateRow?.detail.match(/\(\s*(-?\d{1,5})\s*,\s*(-?\d{1,5})\s*\)/)?.slice(1).map(Number);
+  const conditionText=habitats.filter(r=>r.source&&r.verification!=='unverified').map(r=>r.detail).join(' ');
+  const conditions=[];
+  if(/rain/i.test(conditionText)&&!/rainfall form/i.test(conditionText))conditions.push('Rain');
+  if(/thunderstorm/i.test(conditionText))conditions.push('Thunderstorm');
+  else if(/(?:during a storm|storm;|storm ·)/i.test(conditionText))conditions.push('Storm');
+  if(/\bsnow\b|snowy/i.test(conditionText))conditions.push('Snow');
+  if(/nighttime|at night/i.test(conditionText))conditions.push('Night');
+  if(/one (?:at a time|per storm|spawn per Flow)|no respawn|single encounter/i.test(conditionText))conditions.push('Limited encounter');
+  if(/Prismana Flow/i.test(conditionText))conditions.push('Prismana Flow');
+  if(/consecutive .*?(?:catches|Skippy)|catch 15/i.test(conditionText))conditions.push('Capture streak');
+  if(/use Pound/i.test(conditionText))conditions.push('Pound required');
+  const chips=conditions.length?'<div class="codex-encounter-chips" aria-label="Recorded encounter conditions">'+conditions.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'';
+  const coordMarkup=pair?'<div class="codex-coordinates"><small>Community-reported game coordinates · not a guaranteed spawn</small><strong>'+pair.join(', ')+'</strong><button type="button" class="btn" data-copy-spawn="'+esc(pair.join(', '))+'">Copy coordinates</button></div>':'';
+  const links=habitats.map(r=>{
+   const region=r.event||catalogFor(c)[1],isles=/whisperwake/i.test(region||'');
+   const base='https://www.aniimoverse.com/map'+(isles?'/whisperwake-isles':'');
+   const params=new URLSearchParams({aniimo:slug(species),markers:'none'});
+   if(r.location&&!/unknown|unverified|multiple|varies|not recorded/i.test(r.location)&&!/[;,/]/.test(r.location))params.set('region',slug(r.location));
+   return '<a class="btn codex-map-link" target="_blank" rel="noopener noreferrer" href="'+esc(base+'?'+params)+'">Open interactive map · '+esc(r.location||region||species)+' ↗</a>';
+  }).join('');
+  const requirements=triggers.length?'<div class="codex-spawn-trigger"><strong>Spawn trigger</strong>'+triggers.map(t=>'<p><b>'+esc(t.area)+'</b> · '+esc(t.trigger)+' <a target="_blank" rel="noopener noreferrer" href="'+esc(t.src)+'">Source ↗</a></p>').join('')+'</div>':'';
+  return '<section class="codex-wild" aria-label="Wild spawn map"><div class="codex-wild-heading"><span>⌖</span><strong>Wild spawn map</strong></div>'+requirements+(record&&!triggers.length?'<p class="codex-condition">'+esc(record.condition)+'</p>':'')+chips+coordMarkup+links+(habitats.length?'<p class="hint">Map links filter by species and habitat, not verified spawn pins. Select the exact form in the source; in-game Aniilog → Habitats can track a form after you catch it.</p>':'')+(record?'<a href="'+source+'" target="_blank" rel="noopener noreferrer">Spawn condition source ↗</a>':'')+'</section>';
  };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-spawn]');if(!b)return;const value=b.dataset.copySpawn;try{await navigator.clipboard.writeText(value);b.textContent='Copied ✓'}catch{b.textContent=value+' · copy manually'}});
 })();
